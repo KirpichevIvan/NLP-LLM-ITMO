@@ -1,0 +1,262 @@
+{
+  "model": "qwen3.8-27b",
+  "temperature": 0,
+  "max_output_tokens": 1024,
+  "enable_thinking": false,
+  "question": "Почему в примере с поиском многоугольников в документации PostgreSQL появляются строки Rows Removed by Index Recheck и что показал конкретный план?",
+  "steps": [
+    {
+      "iteration": 1,
+      "actions": [
+        {
+          "tool": "search_docs",
+          "tool_call_id": "chatcmpl-tool-955c627a3cb23007",
+          "args": {
+            "query": "Rows Removed by Index Recheck polygon search example plan"
+          },
+          "executed": true,
+          "result": [
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:427-454",
+              "text": "```\nEXPLAIN ANALYZE SELECT * FROM polygon_tbl WHERE f1 @> polygon '(0.5,2.0)';\n\n                                              QUERY PLAN\n-------------------------------------------------------------------​-----------------------------------\n Seq Scan on polygon_tbl  (cost=0.00..1.09 rows=1 width=85) (actual time=0.023..0.023 rows=0 loops=1)\n   Filter: (f1 @> '((0.5,2))'::polygon)\n   Rows Removed by Filter: 7\n Planning Time: 0.039 ms\n Execution Time: 0.033 ms\n```\n\nThe planner thinks (quite correctly) that this sample table is too small to bother with an index scan, so we have a plain sequential scan in which all the rows got rejected by the filter condition. But if we force an index scan to be used, we see:\n\n```\nSET enable_seqscan TO off;\n\nEXPLAIN ANALYZE SELECT * FROM polygon_tbl WHERE f1 @> polygon '(0.5,2.0)';\n\n                                                        QUERY PLAN\n-------------------------------------------------------------------​-------------------------------------------------------\n Index Scan using gpolygonind on polygon_tbl  (cost=0.13..8.15 rows=1 width=85) (actual time=0.074..0.074 rows=0 loops=1)\n   Index Cond: (f1 @> '((0.5,2))'::polygon)\n   Rows Removed by Index Recheck: 1\n Planning Time: 0.039 ms\n Execution Time: 0.098 ms\n```\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 427,
+              "end_line": 454,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+              "strategy": "structural",
+              "token_count": 353,
+              "oversized_line": false,
+              "score": 0.8986252546310425
+            },
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:407-426",
+              "text": "The Sort node shows the sort method used (in particular, whether the sort was in-memory or on-disk) and the amount of memory or disk space needed. The Hash node shows the number of hash buckets and batches as well as the peak amount of memory used for the hash table. (If the number of batches exceeds one, there will also be disk space usage involved, but that is not shown.)\n\nAnother type of extra information is the number of rows removed by a filter condition:\n\n```\nEXPLAIN ANALYZE SELECT * FROM tenk1 WHERE ten < 7;\n\n                                               QUERY PLAN\n-------------------------------------------------------------------​--------------------------------------\n Seq Scan on tenk1  (cost=0.00..470.00 rows=7000 width=244) (actual time=0.030..1.995 rows=7000 loops=1)\n   Filter: (ten < 7)\n   Rows Removed by Filter: 3000\n Planning Time: 0.102 ms\n Execution Time: 2.145 ms\n```\n\nThese counts can be particularly valuable for filter conditions applied at join nodes. The “Rows Removed” line only appears when at least one scanned row, or potential join pair in the case of a join node, is rejected by the filter condition.\n\nA case similar to filter conditions occurs with “lossy” index scans. For example, consider this search for polygons containing a specific point:\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 407,
+              "end_line": 426,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+              "strategy": "structural",
+              "token_count": 312,
+              "oversized_line": false,
+              "score": 0.8744996786117554
+            },
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:455-458",
+              "text": "Here we can see that the index returned one candidate row, which was then rejected by a recheck of the index condition. This happens because a GiST index is “lossy” for polygon containment tests: it actually returns the rows with polygons that overlap the target, and then we have to do the exact containment test on those rows.\n\n`EXPLAIN` has a `BUFFERS` option that can be used with `ANALYZE` to get even more run time statistics:\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 455,
+              "end_line": 458,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+              "strategy": "structural",
+              "token_count": 116,
+              "oversized_line": false,
+              "score": 0.8677975535392761
+            },
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:184-199",
+              "text": "```\nEXPLAIN SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 10 AND t1.unique2 = t2.unique2;\n\n                                      QUERY PLAN\n-------------------------------------------------------------------​-------------------\n Nested Loop  (cost=4.65..118.50 rows=10 width=488)\n   ->  Bitmap Heap Scan on tenk1 t1  (cost=4.36..39.38 rows=10 width=244)\n         Recheck Cond: (unique1 < 10)\n         ->  Bitmap Index Scan on tenk1_unique1  (cost=0.00..4.36 rows=10 width=0)\n               Index Cond: (unique1 < 10)\n   ->  Index Scan using tenk2_unique2 on tenk2 t2  (cost=0.29..7.90 rows=1 width=244)\n         Index Cond: (unique2 = t1.unique2)\n```\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 184,
+              "end_line": 199,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+              "strategy": "structural",
+              "token_count": 215,
+              "oversized_line": false,
+              "score": 0.866163432598114
+            },
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:358-376",
+              "text": "```\nEXPLAIN ANALYZE SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 10 AND t1.unique2 = t2.unique2;\n\n                                                           QUERY PLAN\n-------------------------------------------------------------------​--------------------------------------------------------------\n Nested Loop  (cost=4.65..118.50 rows=10 width=488) (actual time=0.017..0.051 rows=10 loops=1)\n   ->  Bitmap Heap Scan on tenk1 t1  (cost=4.36..39.38 rows=10 width=244) (actual time=0.009..0.017 rows=10 loops=1)\n         Recheck Cond: (unique1 < 10)\n         Heap Blocks: exact=10\n         ->  Bitmap Index Scan on tenk1_unique1  (cost=0.00..4.36 rows=10 width=0) (actual time=0.004..0.004 rows=10 loops=1)\n               Index Cond: (unique1 < 10)\n   ->  Index Scan using tenk2_unique2 on tenk2 t2  (cost=0.29..7.90 rows=1 width=244) (actual time=0.003..0.003 rows=1 loops=10)\n         Index Cond: (unique2 = t1.unique2)\n Planning Time: 0.485 ms\n Execution Time: 0.073 ms\n```\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 358,
+              "end_line": 376,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+              "strategy": "structural",
+              "token_count": 320,
+              "oversized_line": false,
+              "score": 0.8658530116081238
+            }
+          ],
+          "error": null,
+          "found_ids": [
+            "structural:postgresql-17-using-explain:427-454",
+            "structural:postgresql-17-using-explain:407-426",
+            "structural:postgresql-17-using-explain:455-458",
+            "structural:postgresql-17-using-explain:184-199",
+            "structural:postgresql-17-using-explain:358-376"
+          ],
+          "added_ids": [
+            "structural:postgresql-17-using-explain:427-454",
+            "structural:postgresql-17-using-explain:407-426",
+            "structural:postgresql-17-using-explain:455-458",
+            "structural:postgresql-17-using-explain:184-199",
+            "structural:postgresql-17-using-explain:358-376"
+          ],
+          "rediscovered_ids": [],
+          "expansions": [],
+          "tool_seconds": 3.4841387079795823
+        }
+      ],
+      "usage": {
+        "input_tokens": 1049,
+        "output_tokens": 34,
+        "total_tokens": 1083,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "llm_seconds": 0.9955237089889124
+    },
+    {
+      "iteration": 2,
+      "actions": [],
+      "usage": {
+        "input_tokens": 3373,
+        "output_tokens": 59,
+        "total_tokens": 3432,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "finish_reason": "stop",
+      "llm_seconds": 2.536632666946389
+    }
+  ],
+  "stop_reason": "model_stop",
+  "search_error": null,
+  "accumulated_ids": [
+    "structural:postgresql-17-using-explain:427-454",
+    "structural:postgresql-17-using-explain:407-426",
+    "structural:postgresql-17-using-explain:455-458",
+    "structural:postgresql-17-using-explain:184-199",
+    "structural:postgresql-17-using-explain:358-376"
+  ],
+  "origins": {
+    "structural:postgresql-17-using-explain:427-454": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-955c627a3cb23007",
+        "args": {
+          "query": "Rows Removed by Index Recheck polygon search example plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:407-426": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-955c627a3cb23007",
+        "args": {
+          "query": "Rows Removed by Index Recheck polygon search example plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:455-458": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-955c627a3cb23007",
+        "args": {
+          "query": "Rows Removed by Index Recheck polygon search example plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:184-199": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-955c627a3cb23007",
+        "args": {
+          "query": "Rows Removed by Index Recheck polygon search example plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:358-376": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-955c627a3cb23007",
+        "args": {
+          "query": "Rows Removed by Index Recheck polygon search example plan"
+        }
+      }
+    ]
+  },
+  "selection_method": "model_priority",
+  "requested_ids": [
+    "structural:postgresql-17-using-explain:427-454",
+    "structural:postgresql-17-using-explain:455-458",
+    "structural:postgresql-17-using-explain:407-426"
+  ],
+  "selected_ids": [
+    "structural:postgresql-17-using-explain:427-454",
+    "structural:postgresql-17-using-explain:455-458",
+    "structural:postgresql-17-using-explain:407-426"
+  ],
+  "context_ids": [
+    "structural:postgresql-17-using-explain:427-454",
+    "structural:postgresql-17-using-explain:455-458",
+    "structural:postgresql-17-using-explain:407-426"
+  ],
+  "context_tokens_e5": 857,
+  "final": {
+    "raw_output": "{\n  \"answer\": \"Строки \\\"Rows Removed by Index Recheck\\\" появляются, потому что GiST-индекс является \\\"потерянным\\\" (lossy) для тестов вхождения многоугольников. Индекс фактически возвращает строки с многоугольниками, которые пересекаются с целевым объектом, а затем выполняется точная проверка условия вхождения для этих строк. В конкретном плане, показанном в документации, индекс вернул одну кандидатную строку, которая была отклонена при повторной проверке (recheck) условия индекса, в результате чего было получено 0 строк.\",\n  \"source_ids\": [\n    \"structural:postgresql-17-using-explain:427-454\",\n    \"structural:postgresql-17-using-explain:455-458\"\n  ],\n  \"status\": \"answered\"\n}",
+    "answer": {
+      "answer": "Строки \"Rows Removed by Index Recheck\" появляются, потому что GiST-индекс является \"потерянным\" (lossy) для тестов вхождения многоугольников. Индекс фактически возвращает строки с многоугольниками, которые пересекаются с целевым объектом, а затем выполняется точная проверка условия вхождения для этих строк. В конкретном плане, показанном в документации, индекс вернул одну кандидатную строку, которая была отклонена при повторной проверке (recheck) условия индекса, в результате чего было получено 0 строк.",
+      "source_ids": [
+        "structural:postgresql-17-using-explain:427-454",
+        "structural:postgresql-17-using-explain:455-458"
+      ],
+      "status": "answered"
+    },
+    "sources": [
+      {
+        "chunk_id": "structural:postgresql-17-using-explain:427-454",
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 427,
+        "end_line": 454,
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE"
+      },
+      {
+        "chunk_id": "structural:postgresql-17-using-explain:455-458",
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 455,
+        "end_line": 458,
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE"
+      }
+    ],
+    "usage": {
+      "input_tokens": 1271,
+      "output_tokens": 196,
+      "total_tokens": 1467,
+      "input_token_details": {},
+      "output_token_details": {}
+    },
+    "generation_seconds": 5.46197712502908,
+    "finish_reason": "stop",
+    "llm_calls": 1,
+    "validation": "ok",
+    "error": null
+  },
+  "tool_counts": {
+    "search_docs": 1,
+    "search_fulltext": 0,
+    "grep_corpus": 0,
+    "list_dir": 0,
+    "read_file": 0
+  },
+  "tool_calls": 1,
+  "search_llm_calls": 2,
+  "llm_calls": 3,
+  "total_seconds": 12.490221165935509
+}

@@ -1,0 +1,601 @@
+{
+  "model": "qwen3.8-27b",
+  "temperature": 0,
+  "max_output_tokens": 1024,
+  "enable_thinking": false,
+  "question": "Почему при объединении двух отдельных индексов PostgreSQL может потребоваться сортировка, даже если индексы B-tree, и как в плане отличить объединение индексов от одиночного сканирования?",
+  "steps": [
+    {
+      "iteration": 1,
+      "actions": [
+        {
+          "tool": "search_docs",
+          "tool_call_id": "chatcmpl-tool-a2b735cfa892851e",
+          "args": {
+            "query": "index scan merge two indexes requires sort append"
+          },
+          "executed": true,
+          "result": [
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:251-266",
+              "text": "```\nEXPLAIN SELECT *\nFROM tenk1 t1, onek t2\nWHERE t1.unique1 < 100 AND t1.unique2 = t2.unique2;\n\n                                        QUERY PLAN\n-------------------------------------------------------------------​-----------------------\n Merge Join  (cost=0.56..233.49 rows=10 width=488)\n   Merge Cond: (t1.unique2 = t2.unique2)\n   ->  Index Scan using tenk1_unique2 on tenk1 t1  (cost=0.29..643.28 rows=100 width=244)\n         Filter: (unique1 < 100)\n   ->  Index Scan using onek_unique2 on onek t2  (cost=0.28..166.28 rows=1000 width=244)\n```\n\nMerge join requires its input data to be sorted on the join keys. In this example each input is sorted by using an index scan to visit the rows in the correct order; but a sequential scan and sort could also be used. (Sequential-scan-and-sort frequently beats an index scan for sorting many rows, because of the nonsequential disk access required by the index scan.)\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 251,
+              "end_line": 266,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+              "strategy": "structural",
+              "token_count": 275,
+              "oversized_line": false,
+              "score": 0.8967738151550293
+            },
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:269-291",
+              "text": "```\nSET enable_mergejoin = off;\n\nEXPLAIN SELECT *\nFROM tenk1 t1, onek t2\nWHERE t1.unique1 < 100 AND t1.unique2 = t2.unique2;\n\n                                        QUERY PLAN\n-------------------------------------------------------------------​-----------------------\n Hash Join  (cost=226.23..344.08 rows=10 width=488)\n   Hash Cond: (t2.unique2 = t1.unique2)\n   ->  Seq Scan on onek t2  (cost=0.00..114.00 rows=1000 width=244)\n   ->  Hash  (cost=224.98..224.98 rows=100 width=244)\n         ->  Bitmap Heap Scan on tenk1 t1  (cost=5.06..224.98 rows=100 width=244)\n               Recheck Cond: (unique1 < 100)\n               ->  Bitmap Index Scan on tenk1_unique1  (cost=0.00..5.04 rows=100 width=0)\n                     Index Cond: (unique1 < 100)\n```\n\nwhich shows that the planner thinks that hash join would be nearly 50% more expensive than merge join for this case. Of course, the next question is whether it's right about that. We can investigate that using `EXPLAIN ANALYZE`, as discussed [below](https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE \"14.1.2. EXPLAIN ANALYZE\").\n\n<a id=\"id-1.5.13.4.7.29.1\"></a>\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 269,
+              "end_line": 291,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+              "strategy": "structural",
+              "token_count": 364,
+              "oversized_line": false,
+              "score": 0.8785470724105835
+            },
+            {
+              "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:13-14",
+              "text": "To combine multiple indexes, the system scans each needed index and prepares a *bitmap* in memory giving the locations of table rows that are reported as matching that index's conditions. The bitmaps are then ANDed and ORed together as needed by the query. Finally, the actual table rows are visited and returned. The table rows are visited in physical order, because that is how the bitmap is laid out; this means that any ordering of the original indexes is lost, and so a separate sort step will be needed if the query has an `ORDER BY` clause. For this reason, and because each additional index scan adds extra time, the planner will sometimes choose to use a simple index scan even though additional indexes are available that could have been used as well.\n\n",
+              "document_id": "postgresql-17-indexes-bitmap-scans",
+              "source_type": "documentation",
+              "path": "docs/indexes/combining-multiple-indexes.md",
+              "start_line": 13,
+              "end_line": 14,
+              "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+              "strategy": "structural",
+              "token_count": 181,
+              "oversized_line": false,
+              "score": 0.875603437423706
+            },
+            {
+              "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:1-12",
+              "text": "<a id=\"INDEXES-BITMAP-SCANS\"></a>\n\n## 11.5. Combining Multiple Indexes\n\n<a id=\"id-1.5.10.8.2\"></a>\n\n<a id=\"id-1.5.10.8.3\"></a>\n\nA single index scan can only use query clauses that use the index's columns with operators of its operator class and are joined with `AND`. For example, given an index on `(a, b)` a query condition like `WHERE a = 5 AND b = 6` could use the index, but a query like `WHERE a = 5 OR b = 6` could not directly use the index.\n\nFortunately, PostgreSQL has the ability to combine multiple indexes (including multiple uses of the same index) to handle cases that cannot be implemented by single index scans. The system can form `AND` and `OR` conditions across several index scans. For example, a query like `WHERE x = 42 OR x = 47 OR x = 53 OR x = 99` could be broken down into four separate scans of an index on `x`, each scan using one of the query clauses. The results of these scans are then ORed together to produce the result. Another example is that if we have separate indexes on `x` and `y`, one possible implementation of a query like `WHERE x = 5 AND y = 6` is to use each index with the appropriate query clause and then AND together the index results to identify the result rows.\n\n",
+              "document_id": "postgresql-17-indexes-bitmap-scans",
+              "source_type": "documentation",
+              "path": "docs/indexes/combining-multiple-indexes.md",
+              "start_line": 1,
+              "end_line": 12,
+              "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+              "strategy": "structural",
+              "token_count": 344,
+              "oversized_line": false,
+              "score": 0.8729839324951172
+            },
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:358-376",
+              "text": "```\nEXPLAIN ANALYZE SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 10 AND t1.unique2 = t2.unique2;\n\n                                                           QUERY PLAN\n-------------------------------------------------------------------​--------------------------------------------------------------\n Nested Loop  (cost=4.65..118.50 rows=10 width=488) (actual time=0.017..0.051 rows=10 loops=1)\n   ->  Bitmap Heap Scan on tenk1 t1  (cost=4.36..39.38 rows=10 width=244) (actual time=0.009..0.017 rows=10 loops=1)\n         Recheck Cond: (unique1 < 10)\n         Heap Blocks: exact=10\n         ->  Bitmap Index Scan on tenk1_unique1  (cost=0.00..4.36 rows=10 width=0) (actual time=0.004..0.004 rows=10 loops=1)\n               Index Cond: (unique1 < 10)\n   ->  Index Scan using tenk2_unique2 on tenk2 t2  (cost=0.29..7.90 rows=1 width=244) (actual time=0.003..0.003 rows=1 loops=10)\n         Index Cond: (unique2 = t1.unique2)\n Planning Time: 0.485 ms\n Execution Time: 0.073 ms\n```\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 358,
+              "end_line": 376,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+              "strategy": "structural",
+              "token_count": 320,
+              "oversized_line": false,
+              "score": 0.8725392818450928
+            }
+          ],
+          "error": null,
+          "found_ids": [
+            "structural:postgresql-17-using-explain:251-266",
+            "structural:postgresql-17-using-explain:269-291",
+            "structural:postgresql-17-indexes-bitmap-scans:13-14",
+            "structural:postgresql-17-indexes-bitmap-scans:1-12",
+            "structural:postgresql-17-using-explain:358-376"
+          ],
+          "added_ids": [
+            "structural:postgresql-17-using-explain:251-266",
+            "structural:postgresql-17-using-explain:269-291",
+            "structural:postgresql-17-indexes-bitmap-scans:13-14",
+            "structural:postgresql-17-indexes-bitmap-scans:1-12",
+            "structural:postgresql-17-using-explain:358-376"
+          ],
+          "rediscovered_ids": [],
+          "expansions": [],
+          "tool_seconds": 2.9828262920491397
+        },
+        {
+          "tool": "search_docs",
+          "tool_call_id": "chatcmpl-tool-99613632fef942c0",
+          "args": {
+            "query": "how to distinguish index scan from index-only scan in query plan"
+          },
+          "executed": true,
+          "result": [
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:94-118",
+              "text": "```\nEXPLAIN SELECT * FROM tenk1 WHERE unique1 < 100 AND stringu1 = 'xxx';\n\n                                  QUERY PLAN\n-------------------------------------------------------------------​-----------\n Bitmap Heap Scan on tenk1  (cost=5.04..225.20 rows=1 width=244)\n   Recheck Cond: (unique1 < 100)\n   Filter: (stringu1 = 'xxx'::name)\n   ->  Bitmap Index Scan on tenk1_unique1  (cost=0.00..5.04 rows=100 width=0)\n         Index Cond: (unique1 < 100)\n```\n\nThe added condition `stringu1 = 'xxx'` reduces the output row count estimate, but not the cost because we still have to visit the same set of rows. That's because the `stringu1` clause cannot be applied as an index condition, since this index is only on the `unique1` column. Instead it is applied as a filter on the rows retrieved using the index. Thus the cost has actually gone up slightly to reflect this extra checking.\n\nIn some cases the planner will prefer a “simple” index scan plan:\n\n```\nEXPLAIN SELECT * FROM tenk1 WHERE unique1 = 42;\n\n                                 QUERY PLAN\n-------------------------------------------------------------------​----------\n Index Scan using tenk1_unique1 on tenk1  (cost=0.29..8.30 rows=1 width=244)\n   Index Cond: (unique1 = 42)\n```\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 94,
+              "end_line": 118,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+              "strategy": "structural",
+              "token_count": 335,
+              "oversized_line": false,
+              "score": 0.8831177949905396
+            },
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:184-199",
+              "text": "```\nEXPLAIN SELECT *\nFROM tenk1 t1, tenk2 t2\nWHERE t1.unique1 < 10 AND t1.unique2 = t2.unique2;\n\n                                      QUERY PLAN\n-------------------------------------------------------------------​-------------------\n Nested Loop  (cost=4.65..118.50 rows=10 width=488)\n   ->  Bitmap Heap Scan on tenk1 t1  (cost=4.36..39.38 rows=10 width=244)\n         Recheck Cond: (unique1 < 10)\n         ->  Bitmap Index Scan on tenk1_unique1  (cost=0.00..4.36 rows=10 width=0)\n               Index Cond: (unique1 < 10)\n   ->  Index Scan using tenk2_unique2 on tenk2 t2  (cost=0.29..7.90 rows=1 width=244)\n         Index Cond: (unique2 = t1.unique2)\n```\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 184,
+              "end_line": 199,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+              "strategy": "structural",
+              "token_count": 215,
+              "oversized_line": false,
+              "score": 0.8817541003227234
+            },
+            {
+              "chunk_id": "structural:postgresql-17-indexes-index-only-scans:35-55",
+              "text": "\nIn short, while an index-only scan is possible given the two fundamental requirements, it will be a win only if a significant fraction of the table's heap pages have their all-visible map bits set. But tables in which a large fraction of the rows are unchanging are common enough to make this type of scan very useful in practice.\n\n<a id=\"id-1.5.10.12.10.1\"></a>\n\n To make effective use of the index-only scan feature, you might choose to create a *covering index*, which is an index specifically designed to include the columns needed by a particular type of query that you run frequently. Since queries typically need to retrieve more columns than just the ones they search on, PostgreSQL allows you to create an index in which some columns are just “payload” and are not part of the search key. This is done by adding an `INCLUDE` clause listing the extra columns. For example, if you commonly run queries like\n\n```\nSELECT y FROM tab WHERE x = 'key';\n```\n\nthe traditional approach to speeding up such queries would be to create an index on `x` only. However, an index defined as\n\n```\nCREATE INDEX tab_x_y ON tab(x) INCLUDE (y);\n```\n\ncould handle these queries as index-only scans, because `y` can be obtained from the index without visiting the heap.\n\nBecause column `y` is not part of the index's search key, it does not have to be of a data type that the index can handle; it's merely stored in the index and is not interpreted by the index machinery. Also, if the index is a unique index, that is\n\n",
+              "document_id": "postgresql-17-indexes-index-only-scans",
+              "source_type": "documentation",
+              "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+              "start_line": 35,
+              "end_line": 55,
+              "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+              "strategy": "structural",
+              "token_count": 397,
+              "oversized_line": false,
+              "score": 0.8815377950668335
+            },
+            {
+              "chunk_id": "structural:postgresql-17-using-explain:316-335",
+              "text": "```\nEXPLAIN SELECT *\nFROM tenk1 t\nWHERE t.unique1 NOT IN (SELECT o.unique1 FROM onek o);\n\n                                         QUERY PLAN\n-------------------------------------------------------------------​-------------------------\n Seq Scan on tenk1 t  (cost=61.77..531.77 rows=5000 width=244)\n   Filter: (NOT (ANY (unique1 = (hashed SubPlan 1).col1)))\n   SubPlan 1\n     ->  Index Only Scan using onek_unique1 on onek o  (cost=0.28..59.27 rows=1000 width=4)\n(4 rows)\n```\n\nHere, the subplan is run a single time and its output is loaded into an in-memory hash table, which is then probed by the outer `ANY` operator. This requires that the sub-`SELECT` not reference any variables of the outer query, and that the `ANY`'s comparison operator be amenable to hashing.\n\n<a id=\"id-1.5.13.4.7.31.1\"></a>\n\n If, in addition to not referencing any variables of the outer query, the sub-`SELECT` cannot return more than one row, it may instead be implemented as an *initplan*:\n\n",
+              "document_id": "postgresql-17-using-explain",
+              "source_type": "documentation",
+              "path": "docs/query-plans/using-explain.md",
+              "start_line": 316,
+              "end_line": 335,
+              "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+              "strategy": "structural",
+              "token_count": 287,
+              "oversized_line": false,
+              "score": 0.8810667395591736
+            },
+            {
+              "chunk_id": "structural:postgresql-17-indexes-index-only-scans:90-101",
+              "text": "```\nCREATE UNIQUE INDEX tests_success_constraint ON tests (subject, target)\n    WHERE success;\n```\n\nIn principle, we could do an index-only scan on this index to satisfy a query like\n\n```\nSELECT target FROM tests WHERE subject = 'some-subject' AND success;\n```\n\nBut there's a problem: the `WHERE` clause refers to `success` which is not available as a result column of the index. Nonetheless, an index-only scan is possible because the plan does not need to recheck that part of the `WHERE` clause at run time: all entries found in the index necessarily have `success = true` so this need not be explicitly checked in the plan. PostgreSQL versions 9.6 and later will recognize such cases and allow index-only scans to be generated, but older versions will not.\n",
+              "document_id": "postgresql-17-indexes-index-only-scans",
+              "source_type": "documentation",
+              "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+              "start_line": 90,
+              "end_line": 101,
+              "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+              "strategy": "structural",
+              "token_count": 213,
+              "oversized_line": false,
+              "score": 0.880914568901062
+            }
+          ],
+          "error": null,
+          "found_ids": [
+            "structural:postgresql-17-using-explain:94-118",
+            "structural:postgresql-17-using-explain:184-199",
+            "structural:postgresql-17-indexes-index-only-scans:35-55",
+            "structural:postgresql-17-using-explain:316-335",
+            "structural:postgresql-17-indexes-index-only-scans:90-101"
+          ],
+          "added_ids": [
+            "structural:postgresql-17-using-explain:94-118",
+            "structural:postgresql-17-using-explain:184-199",
+            "structural:postgresql-17-indexes-index-only-scans:35-55",
+            "structural:postgresql-17-using-explain:316-335",
+            "structural:postgresql-17-indexes-index-only-scans:90-101"
+          ],
+          "rediscovered_ids": [],
+          "expansions": [],
+          "tool_seconds": 0.0065792499808594584
+        }
+      ],
+      "usage": {
+        "input_tokens": 1065,
+        "output_tokens": 68,
+        "total_tokens": 1133,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "llm_seconds": 1.5006191249703988
+    },
+    {
+      "iteration": 2,
+      "actions": [
+        {
+          "tool": "read_file",
+          "tool_call_id": "chatcmpl-tool-b9de28b556dcb549",
+          "args": {
+            "path": "docs/indexes/combining-multiple-indexes.md"
+          },
+          "executed": true,
+          "result": {
+            "path": "docs/indexes/combining-multiple-indexes.md",
+            "start_line": 1,
+            "end_line": 15,
+            "text": "<a id=\"INDEXES-BITMAP-SCANS\"></a>\n\n## 11.5. Combining Multiple Indexes\n\n<a id=\"id-1.5.10.8.2\"></a>\n\n<a id=\"id-1.5.10.8.3\"></a>\n\nA single index scan can only use query clauses that use the index's columns with operators of its operator class and are joined with `AND`. For example, given an index on `(a, b)` a query condition like `WHERE a = 5 AND b = 6` could use the index, but a query like `WHERE a = 5 OR b = 6` could not directly use the index.\n\nFortunately, PostgreSQL has the ability to combine multiple indexes (including multiple uses of the same index) to handle cases that cannot be implemented by single index scans. The system can form `AND` and `OR` conditions across several index scans. For example, a query like `WHERE x = 42 OR x = 47 OR x = 53 OR x = 99` could be broken down into four separate scans of an index on `x`, each scan using one of the query clauses. The results of these scans are then ORed together to produce the result. Another example is that if we have separate indexes on `x` and `y`, one possible implementation of a query like `WHERE x = 5 AND y = 6` is to use each index with the appropriate query clause and then AND together the index results to identify the result rows.\n\nTo combine multiple indexes, the system scans each needed index and prepares a *bitmap* in memory giving the locations of table rows that are reported as matching that index's conditions. The bitmaps are then ANDed and ORed together as needed by the query. Finally, the actual table rows are visited and returned. The table rows are visited in physical order, because that is how the bitmap is laid out; this means that any ordering of the original indexes is lost, and so a separate sort step will be needed if the query has an `ORDER BY` clause. For this reason, and because each additional index scan adds extra time, the planner will sometimes choose to use a simple index scan even though additional indexes are available that could have been used as well.\n\nIn all but the simplest applications, there are various combinations of indexes that might be useful, and the database developer must make trade-offs to decide which indexes to provide. Sometimes multicolumn indexes are best, but sometimes it's better to create separate indexes and rely on the index-combination feature. For example, if your workload includes a mix of queries that sometimes involve only column `x`, sometimes only column `y`, and sometimes both columns, you might choose to create two separate indexes on `x` and `y`, relying on index combination to process the queries that use both columns. You could also create a multicolumn index on `(x, y)`. This index would typically be more efficient than index combination for queries involving both columns, but as discussed in [Section 11.3](https://www.postgresql.org/docs/17/indexes-multicolumn.html \"11.3. Multicolumn Indexes\"), it would be almost useless for queries involving only `y`, so it should not be the only index. A combination of the multicolumn index and a separate index on `y` would serve reasonably well. For queries involving only `x`, the multicolumn index could be used, though it would be larger and hence slower than an index on `x` alone. The last alternative is to create all three indexes, but this is probably only reasonable if the table is searched much more often than it is updated and all three types of query are common. If one of the types of query is much less common than the others, you'd probably settle for creating just the two indexes that best match the common types.\n",
+            "truncated": false,
+            "chunk_ids": [
+              "structural:postgresql-17-indexes-bitmap-scans:1-12",
+              "structural:postgresql-17-indexes-bitmap-scans:13-14",
+              "structural:postgresql-17-indexes-bitmap-scans:15-15"
+            ],
+            "overlapping_chunks": [
+              {
+                "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:1-12",
+                "document_id": "postgresql-17-indexes-bitmap-scans",
+                "path": "docs/indexes/combining-multiple-indexes.md",
+                "start_line": 1,
+                "end_line": 12,
+                "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+                "source_type": "documentation"
+              },
+              {
+                "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:13-14",
+                "document_id": "postgresql-17-indexes-bitmap-scans",
+                "path": "docs/indexes/combining-multiple-indexes.md",
+                "start_line": 13,
+                "end_line": 14,
+                "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+                "source_type": "documentation"
+              },
+              {
+                "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:15-15",
+                "document_id": "postgresql-17-indexes-bitmap-scans",
+                "path": "docs/indexes/combining-multiple-indexes.md",
+                "start_line": 15,
+                "end_line": 15,
+                "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+                "source_type": "documentation"
+              }
+            ]
+          },
+          "error": null,
+          "found_ids": [
+            "structural:postgresql-17-indexes-bitmap-scans:1-12",
+            "structural:postgresql-17-indexes-bitmap-scans:13-14",
+            "structural:postgresql-17-indexes-bitmap-scans:15-15"
+          ],
+          "added_ids": [
+            "structural:postgresql-17-indexes-bitmap-scans:15-15"
+          ],
+          "rediscovered_ids": [
+            "structural:postgresql-17-indexes-bitmap-scans:1-12",
+            "structural:postgresql-17-indexes-bitmap-scans:13-14"
+          ],
+          "expansions": [
+            {
+              "path": "docs/indexes/combining-multiple-indexes.md",
+              "observed_lines": [
+                1,
+                15
+              ],
+              "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:1-12",
+              "chunk_lines": [
+                1,
+                12
+              ]
+            },
+            {
+              "path": "docs/indexes/combining-multiple-indexes.md",
+              "observed_lines": [
+                1,
+                15
+              ],
+              "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:13-14",
+              "chunk_lines": [
+                13,
+                14
+              ]
+            },
+            {
+              "path": "docs/indexes/combining-multiple-indexes.md",
+              "observed_lines": [
+                1,
+                15
+              ],
+              "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:15-15",
+              "chunk_lines": [
+                15,
+                15
+              ]
+            }
+          ],
+          "tool_seconds": 0.006792499916628003
+        }
+      ],
+      "usage": {
+        "input_tokens": 5903,
+        "output_tokens": 35,
+        "total_tokens": 5938,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "finish_reason": "tool_calls",
+      "llm_seconds": 2.5052808329928666
+    },
+    {
+      "iteration": 3,
+      "actions": [],
+      "usage": {
+        "input_tokens": 7287,
+        "output_tokens": 59,
+        "total_tokens": 7346,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "finish_reason": "stop",
+      "llm_seconds": 1.8803225409938022
+    }
+  ],
+  "stop_reason": "model_stop",
+  "search_error": null,
+  "accumulated_ids": [
+    "structural:postgresql-17-using-explain:251-266",
+    "structural:postgresql-17-using-explain:269-291",
+    "structural:postgresql-17-indexes-bitmap-scans:13-14",
+    "structural:postgresql-17-indexes-bitmap-scans:1-12",
+    "structural:postgresql-17-using-explain:358-376",
+    "structural:postgresql-17-using-explain:94-118",
+    "structural:postgresql-17-using-explain:184-199",
+    "structural:postgresql-17-indexes-index-only-scans:35-55",
+    "structural:postgresql-17-using-explain:316-335",
+    "structural:postgresql-17-indexes-index-only-scans:90-101",
+    "structural:postgresql-17-indexes-bitmap-scans:15-15"
+  ],
+  "origins": {
+    "structural:postgresql-17-using-explain:251-266": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-a2b735cfa892851e",
+        "args": {
+          "query": "index scan merge two indexes requires sort append"
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:269-291": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-a2b735cfa892851e",
+        "args": {
+          "query": "index scan merge two indexes requires sort append"
+        }
+      }
+    ],
+    "structural:postgresql-17-indexes-bitmap-scans:13-14": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-a2b735cfa892851e",
+        "args": {
+          "query": "index scan merge two indexes requires sort append"
+        }
+      },
+      {
+        "tool": "read_file",
+        "step": 2,
+        "tool_call_id": "chatcmpl-tool-b9de28b556dcb549",
+        "args": {
+          "path": "docs/indexes/combining-multiple-indexes.md"
+        },
+        "expansion": {
+          "path": "docs/indexes/combining-multiple-indexes.md",
+          "observed_lines": [
+            1,
+            15
+          ],
+          "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:13-14",
+          "chunk_lines": [
+            13,
+            14
+          ]
+        }
+      }
+    ],
+    "structural:postgresql-17-indexes-bitmap-scans:1-12": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-a2b735cfa892851e",
+        "args": {
+          "query": "index scan merge two indexes requires sort append"
+        }
+      },
+      {
+        "tool": "read_file",
+        "step": 2,
+        "tool_call_id": "chatcmpl-tool-b9de28b556dcb549",
+        "args": {
+          "path": "docs/indexes/combining-multiple-indexes.md"
+        },
+        "expansion": {
+          "path": "docs/indexes/combining-multiple-indexes.md",
+          "observed_lines": [
+            1,
+            15
+          ],
+          "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:1-12",
+          "chunk_lines": [
+            1,
+            12
+          ]
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:358-376": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-a2b735cfa892851e",
+        "args": {
+          "query": "index scan merge two indexes requires sort append"
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:94-118": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-99613632fef942c0",
+        "args": {
+          "query": "how to distinguish index scan from index-only scan in query plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:184-199": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-99613632fef942c0",
+        "args": {
+          "query": "how to distinguish index scan from index-only scan in query plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-indexes-index-only-scans:35-55": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-99613632fef942c0",
+        "args": {
+          "query": "how to distinguish index scan from index-only scan in query plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-using-explain:316-335": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-99613632fef942c0",
+        "args": {
+          "query": "how to distinguish index scan from index-only scan in query plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-indexes-index-only-scans:90-101": [
+      {
+        "tool": "search_docs",
+        "step": 1,
+        "tool_call_id": "chatcmpl-tool-99613632fef942c0",
+        "args": {
+          "query": "how to distinguish index scan from index-only scan in query plan"
+        }
+      }
+    ],
+    "structural:postgresql-17-indexes-bitmap-scans:15-15": [
+      {
+        "tool": "read_file",
+        "step": 2,
+        "tool_call_id": "chatcmpl-tool-b9de28b556dcb549",
+        "args": {
+          "path": "docs/indexes/combining-multiple-indexes.md"
+        },
+        "expansion": {
+          "path": "docs/indexes/combining-multiple-indexes.md",
+          "observed_lines": [
+            1,
+            15
+          ],
+          "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:15-15",
+          "chunk_lines": [
+            15,
+            15
+          ]
+        }
+      }
+    ]
+  },
+  "selection_method": "model_priority",
+  "requested_ids": [
+    "structural:postgresql-17-indexes-bitmap-scans:13-14",
+    "structural:postgresql-17-indexes-bitmap-scans:1-12",
+    "structural:postgresql-17-using-explain:94-118"
+  ],
+  "selected_ids": [
+    "structural:postgresql-17-indexes-bitmap-scans:13-14",
+    "structural:postgresql-17-indexes-bitmap-scans:1-12",
+    "structural:postgresql-17-using-explain:94-118"
+  ],
+  "context_ids": [
+    "structural:postgresql-17-indexes-bitmap-scans:13-14",
+    "structural:postgresql-17-indexes-bitmap-scans:1-12",
+    "structural:postgresql-17-using-explain:94-118"
+  ],
+  "context_tokens_e5": 942,
+  "final": {
+    "raw_output": "{\n  \"answer\": \"При объединении нескольких индексов PostgreSQL использует механизм bitmap-сканирования: система сканирует каждый индекс, формирует в памяти битовые карты (bitmap) с позициями строк таблицы, соответствующих условиям, а затем объединяет эти карты с помощью операций AND или OR. Поскольку строки таблицы посещаются в физическом порядке (так, как они расположены в битовой карте), исходный порядок, который могли бы обеспечить отдельные B-tree индексы, теряется. В результате, если запрос содержит оператор ORDER BY, требуется отдельный шаг сортировки (sort step). \\n\\nВ плане выполнения (EXPLAIN) объединение индексов отличается от одиночного сканирования тем, что вместо узла \\\"Index Scan\\\" используется \\\"Bitmap Heap Scan\\\" с вложенными узлами \\\"Bitmap Index Scan\\\" для каждого задействованного индекса. Одиночное сканирование отображается как \\\"Index Scan using <index_name>\\\".\",\n  \"source_ids\": [\n    \"structural:postgresql-17-indexes-bitmap-scans:13-14\",\n    \"structural:postgresql-17-indexes-bitmap-scans:1-12\",\n    \"structural:postgresql-17-using-explain:94-118\"\n  ],\n  \"status\": \"answered\"\n}",
+    "answer": {
+      "answer": "При объединении нескольких индексов PostgreSQL использует механизм bitmap-сканирования: система сканирует каждый индекс, формирует в памяти битовые карты (bitmap) с позициями строк таблицы, соответствующих условиям, а затем объединяет эти карты с помощью операций AND или OR. Поскольку строки таблицы посещаются в физическом порядке (так, как они расположены в битовой карте), исходный порядок, который могли бы обеспечить отдельные B-tree индексы, теряется. В результате, если запрос содержит оператор ORDER BY, требуется отдельный шаг сортировки (sort step). \n\nВ плане выполнения (EXPLAIN) объединение индексов отличается от одиночного сканирования тем, что вместо узла \"Index Scan\" используется \"Bitmap Heap Scan\" с вложенными узлами \"Bitmap Index Scan\" для каждого задействованного индекса. Одиночное сканирование отображается как \"Index Scan using <index_name>\".",
+      "source_ids": [
+        "structural:postgresql-17-indexes-bitmap-scans:13-14",
+        "structural:postgresql-17-indexes-bitmap-scans:1-12",
+        "structural:postgresql-17-using-explain:94-118"
+      ],
+      "status": "answered"
+    },
+    "sources": [
+      {
+        "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:13-14",
+        "path": "docs/indexes/combining-multiple-indexes.md",
+        "start_line": 13,
+        "end_line": 14,
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS"
+      },
+      {
+        "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:1-12",
+        "path": "docs/indexes/combining-multiple-indexes.md",
+        "start_line": 1,
+        "end_line": 12,
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS"
+      },
+      {
+        "chunk_id": "structural:postgresql-17-using-explain:94-118",
+        "path": "docs/query-plans/using-explain.md",
+        "start_line": 94,
+        "end_line": 118,
+        "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS"
+      }
+    ],
+    "usage": {
+      "input_tokens": 1346,
+      "output_tokens": 290,
+      "total_tokens": 1636,
+      "input_token_details": {},
+      "output_token_details": {}
+    },
+    "generation_seconds": 5.813413541996852,
+    "finish_reason": "stop",
+    "llm_calls": 1,
+    "validation": "ok",
+    "error": null
+  },
+  "tool_counts": {
+    "search_docs": 2,
+    "search_fulltext": 0,
+    "grep_corpus": 0,
+    "list_dir": 0,
+    "read_file": 1
+  },
+  "tool_calls": 3,
+  "search_llm_calls": 3,
+  "llm_calls": 4,
+  "total_seconds": 14.70740133302752
+}
