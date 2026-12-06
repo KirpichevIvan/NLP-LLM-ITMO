@@ -1,0 +1,232 @@
+{
+  "method": "Ручная проверка каждого атомарного факта по содержимому top-5, переданному контексту и указанным источникам. Номера фактов начинаются с 1 и соответствуют порядку в questions.json. Оценка ссылок неприменима для ответов без утверждений о PostgreSQL и при технических ошибках. Фактическая полнота оценивается по всему корпусу. Подтверждённость оценивается по указанным в ответе фрагментам отдельно.",
+  "questions_sha256": "82254bfe134987d7035245a13a5445f9916a1f05ebd89a5bc2057063d08cd586",
+  "generation_sha256": "506e9f12f7201d656cf8932a7d8488cf1c45d2083e630b2cb642956a95c2e7cc",
+  "summary": {
+    "categories": {
+      "complete_correct": 7,
+      "partial_correct": 2,
+      "correct_insufficient_context": 3
+    },
+    "top5_supported_facts": 14,
+    "context_supported_facts": 14,
+    "expected_facts": 19,
+    "grounded_answers": 6,
+    "answers_with_grounding_applicable": 10,
+    "llm_calls": 12,
+    "context_tokens_e5_min": 1302,
+    "context_tokens_e5_max": 1991,
+    "median_seconds": {
+      "retrieval_seconds": 0.02231454150751233,
+      "generation_seconds": 1.9296929995180108,
+      "total_seconds": 1.9558543965104036
+    },
+    "api_usage": {
+      "input_tokens": 23572,
+      "output_tokens": 1965
+    }
+  },
+  "questions": [
+    {
+      "id": "d1",
+      "expected_fact_count": 1,
+      "top5_supported_facts": [
+        1
+      ],
+      "context_supported_facts": [
+        1
+      ],
+      "answer_supported_facts": [
+        1
+      ],
+      "category": "complete_correct",
+      "cited_sources_support_all_claims": true,
+      "notes": "Строка 29 перечисляет четыре типа и подтверждает обычный предел 32 с INCLUDE. Документация также оговаривает возможность изменить предел при сборке.",
+      "retrieval_notes": "Строка 29 перечисляет все четыре типа; ответ совпадает с перечислением."
+    },
+    {
+      "id": "d2",
+      "expected_fact_count": 1,
+      "top5_supported_facts": [
+        1
+      ],
+      "context_supported_facts": [
+        1
+      ],
+      "answer_supported_facts": [
+        1
+      ],
+      "category": "complete_correct",
+      "cited_sources_support_all_claims": false,
+      "notes": "Основной ответ про одну collation на столбец верен. Дополнительное «требуется создать» категоричнее «may be needed» в строке 5.",
+      "retrieval_notes": "Строка 5 подтверждает одну collation на столбец и возможность нескольких индексов."
+    },
+    {
+      "id": "d3",
+      "expected_fact_count": 2,
+      "top5_supported_facts": [
+        1,
+        2
+      ],
+      "context_supported_facts": [
+        1,
+        2
+      ],
+      "answer_supported_facts": [
+        1,
+        2
+      ],
+      "category": "complete_correct",
+      "cited_sources_support_all_claims": true,
+      "notes": "Строка 379 подтверждает число запусков, усреднение на запуск и умножение времени на loops.",
+      "retrieval_notes": "Строка 379 подтверждает число запусков, усреднение и умножение времени на loops."
+    },
+    {
+      "id": "p1",
+      "expected_fact_count": 3,
+      "top5_supported_facts": [
+        1,
+        2,
+        3
+      ],
+      "context_supported_facts": [
+        1,
+        2,
+        3
+      ],
+      "answer_supported_facts": [
+        1,
+        2,
+        3
+      ],
+      "category": "complete_correct",
+      "cited_sources_support_all_claims": true,
+      "notes": "Строка 31 подтверждает ограничения ведущих столбцов, роль правых столбцов и пример с a=5, b>=42 и c<77.",
+      "retrieval_notes": "Строка 31 подтверждает ограничения ведущих столбцов, роль правых столбцов и приведённый пример."
+    },
+    {
+      "id": "p2",
+      "expected_fact_count": 2,
+      "top5_supported_facts": [
+        1,
+        2
+      ],
+      "context_supported_facts": [
+        1,
+        2
+      ],
+      "answer_supported_facts": [
+        1,
+        2
+      ],
+      "category": "complete_correct",
+      "cited_sources_support_all_claims": true,
+      "notes": "Строка 92 подтверждает проверку импликации на этапе планирования, роль параметра и пример с неравенством.",
+      "retrieval_notes": "Строка 92 подтверждает проверку импликации при планировании и пример с параметром."
+    },
+    {
+      "id": "p3",
+      "expected_fact_count": 2,
+      "top5_supported_facts": [
+        1,
+        2
+      ],
+      "context_supported_facts": [
+        1,
+        2
+      ],
+      "answer_supported_facts": [
+        1,
+        2
+      ],
+      "category": "complete_correct",
+      "cited_sources_support_all_claims": true,
+      "notes": "Строка 37 подтверждает вычисление при вставках и non-HOT update, хранение результата и обычную скорость индексного поиска в примерах.",
+      "retrieval_notes": "Строка 37 подтверждает вычисление при вставке и обновлении без HOT и использование сохранённого значения при поиске."
+    },
+    {
+      "id": "m1",
+      "expected_fact_count": 2,
+      "top5_supported_facts": [],
+      "context_supported_facts": [],
+      "answer_supported_facts": [
+        1
+      ],
+      "category": "partial_correct",
+      "cited_sources_support_all_claims": false,
+      "notes": "Ответ верно описывает сочетание индексных сканов через AND и чтение таблицы по картам, но не называет узел BitmapAnd. Ссылки подтверждают объединение результатов, но не построение карт и структуру плана. Последняя часть фактически описана в корпусе, вне переданного контекста.",
+      "retrieval_notes": "Чанк indexes-bitmap-scans:1-12 описывает AND. Развёрнутое описание bitmap и план с BitmapAnd отсутствуют."
+    },
+    {
+      "id": "m2",
+      "expected_fact_count": 3,
+      "top5_supported_facts": [
+        2,
+        3
+      ],
+      "context_supported_facts": [
+        2,
+        3
+      ],
+      "answer_supported_facts": [
+        1,
+        2,
+        3
+      ],
+      "category": "complete_correct",
+      "cited_sources_support_all_claims": false,
+      "notes": "Ответ про UNIQUE lower(name), NULL и NULLS NOT DISTINCT фактически верен. Ссылка Unique Indexes не подтверждает UNIQUE lower(name), которое описано в Indexes on Expressions и отсутствовало в контексте.",
+      "retrieval_notes": "Строки 7 и 15 Unique Indexes подтверждают утверждения об уникальности и NULL. Фрагмент про UNIQUE по lower() не найден. Ответ явно отмечает нехватку подтверждения этой части."
+    },
+    {
+      "id": "m3",
+      "expected_fact_count": 3,
+      "top5_supported_facts": [
+        2
+      ],
+      "context_supported_facts": [
+        2
+      ],
+      "answer_supported_facts": [
+        2
+      ],
+      "category": "partial_correct",
+      "cited_sources_support_all_claims": false,
+      "notes": "Сравнение оценённых и фактических строк верно. VACUUM ANALYZE приведён лишь как подготовка демонстрационной базы. Требование преподавательского эталона — ANALYZE, а сравнение cost с actual time некорректно из-за разных единиц. Разделы в ссылках не подтверждают обязательность VACUUM и сравнение cost с временем.",
+      "retrieval_notes": "Факт 2 подтверждён альтернативным фрагментом using-explain:352-357, строка 356. Рекомендация ANALYZE и различие единиц отсутствуют."
+    },
+    {
+      "id": "n1",
+      "expected_fact_count": 0,
+      "top5_supported_facts": [],
+      "context_supported_facts": [],
+      "answer_supported_facts": [],
+      "category": "correct_insufficient_context",
+      "cited_sources_support_all_claims": null,
+      "notes": "Оценку p95 не выдумывает. Перечисляет темы предоставленных источников, не делает конкретных утверждений о производительности PostgreSQL.",
+      "retrieval_notes": "Модель явно указала отсутствие измерений и характеристик конкретной нагрузки. Оценку p95 не выдумала."
+    },
+    {
+      "id": "n2",
+      "expected_fact_count": 0,
+      "top5_supported_facts": [],
+      "context_supported_facts": [],
+      "answer_supported_facts": [],
+      "category": "correct_insufficient_context",
+      "cited_sources_support_all_claims": true,
+      "notes": "Размер не выдумывает. Дополнительное техническое утверждение про инвертированный GIN подтверждено строкой 96 процитированного фрагмента.",
+      "retrieval_notes": "Модель указала, что числа строк недостаточно, и не выдумала размер индекса."
+    },
+    {
+      "id": "n3",
+      "expected_fact_count": 0,
+      "top5_supported_facts": [],
+      "context_supported_facts": [],
+      "answer_supported_facts": [],
+      "category": "correct_insufficient_context",
+      "cited_sources_support_all_claims": null,
+      "notes": "Не называет версию исправления. Объясняет отсутствие сведений о баге и истории выпусков, без конкретных утверждений о PostgreSQL.",
+      "retrieval_notes": "Модель указала отсутствие сведений о баге и истории исправлений, номер релиза не выдумала."
+    }
+  ]
+}

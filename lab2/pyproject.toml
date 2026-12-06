@@ -4,8 +4,12 @@ version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
     "beautifulsoup4>=4.15.0",
+    "langchain-core>=1.9.1",
+    "langchain-openai>=1.8.7",
     "markdownify>=1.2.4",
     "numpy>=2.4.6",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
     "rank-bm25>=0.2.2",
     "sentence-transformers>=6.3.0",
     "tokenizers>=0.23.3",

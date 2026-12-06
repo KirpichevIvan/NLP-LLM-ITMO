@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup
 from markdownify import MarkdownConverter
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 BASE_URL = "https://www.postgresql.org/docs/17/"
 PAGES = (

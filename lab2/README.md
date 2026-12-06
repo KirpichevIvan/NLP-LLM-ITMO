@@ -5,8 +5,8 @@
 ```bash
 cd lab2
 uv sync --locked
-uv run --locked python prepare_corpus.py
-uv run --locked python prepare_corpus.py --check
+uv run --locked python -m rag.corpus
+uv run --locked python -m rag.corpus --check
 ```
 
 Скрипт загружает 12 страниц разделов 11.1–11.12 и одну страницу 14.1 из официальной документации PostgreSQL 17. Подразделы 11.2.1–11.2.6 остаются в одном документе. При временной сетевой ошибке скрипт повторяет запрос до двух раз с паузами в 1 и 2 секунды. Таймаут сетевых операций составляет 30 секунд.
@@ -28,8 +28,8 @@ uv run --locked python prepare_corpus.py --check
 
 ```bash
 uv sync --locked
-uv run --locked python chunk_corpus.py --examples
-HF_HUB_OFFLINE=1 uv run --locked python chunk_corpus.py --check
+uv run --locked python -m rag.chunks --examples
+HF_HUB_OFFLINE=1 uv run --locked python -m rag.chunks --check
 ```
 
 Первый запуск загружает открытый `tokenizer.json` модели
@@ -70,10 +70,10 @@ HF_HUB_OFFLINE=1 uv run --locked python chunk_corpus.py --check
 
 ```bash
 uv sync --locked
-uv run --locked python index_corpus.py build-vectors
-uv run --locked python index_corpus.py compare
-uv run --locked python index_corpus.py build-bm25
-HF_HUB_OFFLINE=1 uv run --locked python index_corpus.py check
+uv run --locked python -m rag.index build-vectors
+uv run --locked python -m rag.index compare
+uv run --locked python -m rag.index build-bm25
+HF_HUB_OFFLINE=1 uv run --locked python -m rag.index check
 ```
 
 Первый запуск загружает веса E5 с Hugging Face. Если загрузка через Xet
@@ -89,9 +89,9 @@ HF_HUB_OFFLINE=1 uv run --locked python index_corpus.py check
 хранятся в `data/indexes/vectors.json`. Текст и прочие метаданные читаются
 из существующих JSONL чанков.
 
-В `data/retrieval/` сохранены исходные вопросы, обе выдачи top-5 и ручная
+В `evaluation/chunking/` сохранены исходные вопросы, обе выдачи top-5 и ручная
 проверка покрытия фактов. BM25 и векторный поиск по умолчанию используют
-`SELECTED_STRATEGY` из `index_corpus.py`. Для векторного поиска можно
+`SELECTED_STRATEGY` из `rag/index.py`. Для векторного поиска можно
 переопределить разбиение параметром `--strategy`. На трёх пробных вопросах
 оба разбиения подтвердили 4 из 7 фактов в top-5.
 Для дальнейшей работы выбрано structural, поскольку оно сохраняет целиком
@@ -103,13 +103,64 @@ BM25 восстанавливается из них без чтения стра
 возвращают пустой список.
 
 ```bash
-HF_HUB_OFFLINE=1 uv run --locked python index_corpus.py vector 'Какой тип индекса создаёт CREATE INDEX по умолчанию?'
-uv run --locked python index_corpus.py bm25 'access_log_client_ip_ix'
+HF_HUB_OFFLINE=1 uv run --locked python -m rag.index vector 'Какой тип индекса создаёт CREATE INDEX по умолчанию?'
+uv run --locked python -m rag.index bm25 'access_log_client_ip_ix'
 ```
 
 Для вызовов из Python загрузите индекс один раз функцией
-`load_vectors(strategy)` или `load_bm25()` из `index_corpus.py`.
+`load_vectors(strategy)` или `load_bm25()` из `rag/index.py`.
 Передавайте его первым аргументом в `vector_search(index, query)` или
 `fulltext_search(index, query)`. Оба поиска по умолчанию возвращают до
 пяти результатов с полями исходного чанка и полем `score`. E5 загружается
 при первом векторном запросе и переиспользуется в процессе.
+
+## Структура проекта
+
+| Путь | Назначение |
+| --- | --- |
+| `rag/corpus.py`, `rag/chunks.py`, `rag/index.py` | Подготовка корпуса, чанкинг, индексы и поиск |
+| `rag/llm.py`, `rag/grounding.py` | Настройки LLM, промпт, сборка контекста и валидация источников |
+| `rag/basic.py`, `rag/runs.py` | Baseline, демонстрационный CLI и запуск экспериментов |
+| `data/` | HTML, Markdown, чанки, индексы и `sources.json` |
+| `evaluation/questions.json` | Общий контрольный набор и эталоны |
+| `evaluation/chunking/` | Эксперимент по сравнению разбиений |
+| `evaluation/basic/` | Начальный прогон, диагностика и итоговый baseline |
+| `tests/test_basic.py` | Локальные проверки без запросов к LLM |
+
+## Базовый RAG
+
+Из каталога `lab2`:
+
+```bash
+uv sync --locked
+uv run --locked python -m rag.runs probe
+HF_HUB_OFFLINE=1 uv run --locked python -m rag.basic ask "Какие индексы поддерживают несколько столбцов?"
+HF_HUB_OFFLINE=1 uv run --locked python -m rag.runs retrieve
+HF_HUB_OFFLINE=1 uv run --locked python -m rag.runs run --output evaluation/basic/another_run.json
+HF_HUB_OFFLINE=1 uv run --locked python -m unittest discover -s tests -v
+```
+
+API с моделью `qwen3.8-27b` доступен из сети ИТМО. Ключ берётся из
+переменной `OPENAI_API_KEY`. Корневой `.env` загружается с
+`override=False`, так что переменная окружения имеет приоритет и запуск
+возможен без файла. `HF_HUB_OFFLINE=1` использует кэш E5. При первом запуске
+без кэша уберите эту переменную для загрузки E5.
+
+Baseline выполняет один векторный поиск top-5 по structural и добавляет
+целые чанки по рангу в итоговый контекст. Лимит 2048 измеряется токенизатором
+E5 с учётом ID и разделителей. Это приближённая единица для текста контекста.
+Затем следует один вызов ChatOpenAI с temperature 0, максимумом 1024 токена
+и `chat_template_kwargs.enable_thinking=false`, без повторных попыток.
+
+Ответ проверяется через PydanticOutputParser. Ссылки формируются по ID
+чанков, попавших в контекст. В журнале отдельно отмечаются пустая выдача,
+пустой контекст, ошибка API, исчерпание лимита генерации, пустой ответ,
+ошибка JSON, ошибка схемы и неподтверждённый ID. Логи прогона включают
+`finish_reason`, доступный `usage` и время этапов.
+
+В `evaluation/basic/initial/` сохранён исходный прогон и его ручная оценка.
+Диагностика в `evaluation/basic/diagnostics.json` показывает, как меняется
+ответ на проблемных вопросах при отключении thinking. **Итоговый baseline
+для сравнения с агентом** — `evaluation/basic/final/generation.json` и
+`evaluation/basic/final/evaluation.json`. Для нового прогона задайте новый
+путь через `--output`. Команда откажется перезаписывать существующий файл.

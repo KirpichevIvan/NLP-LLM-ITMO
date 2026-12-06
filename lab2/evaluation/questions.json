@@ -1,0 +1,342 @@
+[
+  {
+    "id": "d1",
+    "category": "direct",
+    "question": "Какие типы индексов PostgreSQL 17 поддерживают несколько ключевых столбцов?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "Несколько ключевых столбцов поддерживают B-tree, GiST, GIN и BRIN.",
+        "evidence": [
+          {
+            "path": "docs/indexes/multicolumn-indexes.md",
+            "start_line": 29,
+            "end_line": 29,
+            "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+            "chunk_id": "structural:postgresql-17-indexes-multicolumn:1-30"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "d2",
+    "category": "direct",
+    "question": "Сколько правил сортировки (collation) поддерживает один столбец индекса?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "Один столбец индекса поддерживает одну collation.",
+        "evidence": [
+          {
+            "path": "docs/indexes/indexes-and-collations.md",
+            "start_line": 5,
+            "end_line": 5,
+            "url": "https://www.postgresql.org/docs/17/indexes-collations.html#INDEXES-COLLATIONS",
+            "chunk_id": "structural:postgresql-17-indexes-collations:1-34"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "d3",
+    "category": "direct",
+    "question": "Что показывает loops у узла плана в EXPLAIN ANALYZE?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "loops — общее число выполнений узла.",
+        "evidence": [
+          {
+            "path": "docs/query-plans/using-explain.md",
+            "start_line": 379,
+            "end_line": 379,
+            "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+            "chunk_id": "structural:postgresql-17-using-explain:377-387"
+          }
+        ]
+      },
+      {
+        "text": "Фактические строки и время показаны в среднем за одно выполнение узла.",
+        "evidence": [
+          {
+            "path": "docs/query-plans/using-explain.md",
+            "start_line": 379,
+            "end_line": 379,
+            "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+            "chunk_id": "structural:postgresql-17-using-explain:377-387"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "p1",
+    "category": "paraphrased",
+    "question": "У меня есть B-tree по (a, b, c). Какие условия определяют, какую часть индекса придётся прочитать?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "Равенства по ведущим столбцам ограничивают сканируемый диапазон.",
+        "evidence": [
+          {
+            "path": "docs/indexes/multicolumn-indexes.md",
+            "start_line": 31,
+            "end_line": 31,
+            "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+            "chunk_id": "structural:postgresql-17-indexes-multicolumn:31-32"
+          }
+        ]
+      },
+      {
+        "text": "Неравенства по первому столбцу без равенства также могут ограничить диапазон.",
+        "evidence": [
+          {
+            "path": "docs/indexes/multicolumn-indexes.md",
+            "start_line": 31,
+            "end_line": 31,
+            "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+            "chunk_id": "structural:postgresql-17-indexes-multicolumn:31-32"
+          }
+        ]
+      },
+      {
+        "text": "Условия по столбцам правее проверяются в индексе, но не сокращают сканируемую часть.",
+        "evidence": [
+          {
+            "path": "docs/indexes/multicolumn-indexes.md",
+            "start_line": 31,
+            "end_line": 31,
+            "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+            "chunk_id": "structural:postgresql-17-indexes-multicolumn:31-32"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "p2",
+    "category": "paraphrased",
+    "question": "Почему подготовленный запрос с условием x < $1 не может в общем случае воспользоваться частичным индексом с предикатом x < 2?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "Для использования частичного индекса условие запроса должно логически влечь его предикат, и планировщик должен это распознать.",
+        "evidence": [
+          {
+            "path": "docs/indexes/partial-indexes.md",
+            "start_line": 92,
+            "end_line": 92,
+            "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+            "chunk_id": "structural:postgresql-17-indexes-partial:90-93"
+          }
+        ]
+      },
+      {
+        "text": "Это проверяется во время планирования, а x < $1 не влечёт x < 2 при всех значениях параметра.",
+        "evidence": [
+          {
+            "path": "docs/indexes/partial-indexes.md",
+            "start_line": 92,
+            "end_line": 92,
+            "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+            "chunk_id": "structural:postgresql-17-indexes-partial:90-93"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "p3",
+    "category": "paraphrased",
+    "question": "Почему индекс по вычисляемому выражению может замедлить запись, но не заставляет заново считать это выражение при индексном поиске?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "Выражение вычисляется при каждой вставке и обновлении без HOT.",
+        "evidence": [
+          {
+            "path": "docs/indexes/indexes-on-expressions.md",
+            "start_line": 37,
+            "end_line": 37,
+            "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL",
+            "chunk_id": "structural:postgresql-17-indexes-expressional:35-37"
+          }
+        ]
+      },
+      {
+        "text": "Во время индексного поиска выражение не вычисляется заново, поскольку его результат хранится в индексе.",
+        "evidence": [
+          {
+            "path": "docs/indexes/indexes-on-expressions.md",
+            "start_line": 37,
+            "end_line": 37,
+            "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL",
+            "chunk_id": "structural:postgresql-17-indexes-expressional:35-37"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "m1",
+    "category": "multi_source",
+    "question": "Если у запроса два условия WHERE по отдельно индексированным столбцам, как PostgreSQL может использовать оба индекса и как увидеть это в плане?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "Сканирования строят карты расположения строк, объединяются операцией AND и затем читаются строки таблицы.",
+        "evidence": [
+          {
+            "path": "docs/indexes/combining-multiple-indexes.md",
+            "start_line": 11,
+            "end_line": 12,
+            "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+            "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:1-12"
+          },
+          {
+            "path": "docs/indexes/combining-multiple-indexes.md",
+            "start_line": 13,
+            "end_line": 13,
+            "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+            "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:13-14"
+          }
+        ]
+      },
+      {
+        "text": "В примере под Bitmap Heap Scan стоит BitmapAnd с двумя дочерними Bitmap Index Scan.",
+        "evidence": [
+          {
+            "path": "docs/query-plans/using-explain.md",
+            "start_line": 156,
+            "end_line": 162,
+            "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+            "chunk_id": "structural:postgresql-17-using-explain:151-179"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "m2",
+    "category": "multi_source",
+    "question": "Можно ли обеспечить уникальность имени без учёта регистра через индекс и запрещает ли такой уникальный индекс несколько NULL по умолчанию?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "Уникальный индекс по lower(имя) запрещает одинаковые значения и значения, отличающиеся лишь регистром.",
+        "evidence": [
+          {
+            "path": "docs/indexes/indexes-on-expressions.md",
+            "start_line": 15,
+            "end_line": 21,
+            "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL",
+            "chunk_id": "structural:postgresql-17-indexes-expressional:1-34"
+          }
+        ]
+      },
+      {
+        "text": "По умолчанию NULL считаются различными, поэтому несколько NULL допустимы.",
+        "evidence": [
+          {
+            "path": "docs/indexes/unique-indexes.md",
+            "start_line": 15,
+            "end_line": 15,
+            "url": "https://www.postgresql.org/docs/17/indexes-unique.html#INDEXES-UNIQUE",
+            "chunk_id": "structural:postgresql-17-indexes-unique:1-18"
+          }
+        ]
+      },
+      {
+        "text": "NULLS NOT DISTINCT позволяет считать NULL равными при проверке уникальности.",
+        "evidence": [
+          {
+            "path": "docs/indexes/unique-indexes.md",
+            "start_line": 15,
+            "end_line": 15,
+            "url": "https://www.postgresql.org/docs/17/indexes-unique.html#INDEXES-UNIQUE",
+            "chunk_id": "structural:postgresql-17-indexes-unique:1-18"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "m3",
+    "category": "multi_source",
+    "question": "Что сделать со статистикой перед проверкой полезности индекса и какие величины сравнить в EXPLAIN ANALYZE, чтобы заметить промах планировщика?",
+    "answer_in_corpus": true,
+    "expected_facts": [
+      {
+        "text": "Перед экспериментом нужно запустить ANALYZE для сбора статистики распределения значений.",
+        "evidence": [
+          {
+            "path": "docs/indexes/examining-index-usage.md",
+            "start_line": 11,
+            "end_line": 11,
+            "url": "https://www.postgresql.org/docs/17/indexes-examine.html#INDEXES-EXAMINE",
+            "chunk_id": "structural:postgresql-17-indexes-examine:11-15"
+          }
+        ]
+      },
+      {
+        "text": "В плане полезно сравнить оценённые и фактические количества строк.",
+        "evidence": [
+          {
+            "path": "docs/query-plans/using-explain.md",
+            "start_line": 377,
+            "end_line": 377,
+            "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+            "chunk_id": "structural:postgresql-17-using-explain:377-387"
+          }
+        ]
+      },
+      {
+        "text": "Оценка cost выражена в условных единицах, а actual time — в миллисекундах, поэтому их нельзя сравнивать напрямую.",
+        "evidence": [
+          {
+            "path": "docs/query-plans/using-explain.md",
+            "start_line": 377,
+            "end_line": 377,
+            "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+            "chunk_id": "structural:postgresql-17-using-explain:377-387"
+          }
+        ]
+      }
+    ],
+    "missing_information": null
+  },
+  {
+    "id": "n1",
+    "category": "unanswerable",
+    "question": "Какую p95-задержку даст наш запрос по таблице заказов при 200 одновременных клиентах после добавления индекса?",
+    "answer_in_corpus": false,
+    "expected_facts": [],
+    "missing_information": "Нужны конкретный запрос, данные, настройки и оборудование, а также результаты нагрузочного теста с 200 клиентами."
+  },
+  {
+    "id": "n2",
+    "category": "unanswerable",
+    "question": "Сколько гигабайт займёт новый GIN-индекс по JSONB в моей таблице из 20 миллионов событий?",
+    "answer_in_corpus": false,
+    "expected_facts": [],
+    "missing_information": "Нужны содержимое JSONB, классы операторов, параметры индекса и фактический замер или оценка на репрезентативных данных."
+  },
+  {
+    "id": "n3",
+    "category": "unanswerable",
+    "question": "В какой минорной версии PostgreSQL 17 впервые исправили конкретный баг с падением нашего запроса на GiST-индексе?",
+    "answer_in_corpus": false,
+    "expected_facts": [],
+    "missing_information": "Нужны идентификатор ошибки или воспроизводимый случай и история исправлений минорных выпусков. Корпус содержит тематические главы документации."
+  }
+]

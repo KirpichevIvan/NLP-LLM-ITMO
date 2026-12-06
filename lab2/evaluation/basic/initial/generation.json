@@ -1,0 +1,1270 @@
+{
+  "mode": "generation",
+  "model": "qwen3.8-27b",
+  "encoder": "intfloat/multilingual-e5-small",
+  "encoder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "strategy": "structural",
+  "k": 5,
+  "temperature": 0,
+  "max_output_tokens": 1024,
+  "context_limit_e5": 2048,
+  "questions_sha256": "82254bfe134987d7035245a13a5445f9916a1f05ebd89a5bc2057063d08cd586",
+  "results": [
+    {
+      "id": "d1",
+      "question": "Какие типы индексов PostgreSQL 17 поддерживают несколько ключевых столбцов?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:1-10",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 1,
+          "end_line": 10,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES",
+          "strategy": "structural",
+          "token_count": 220,
+          "oversized_line": false,
+          "score": 0.8432694673538208
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:88-105",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 88,
+          "end_line": 105,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-GIN",
+          "strategy": "structural",
+          "token_count": 385,
+          "oversized_line": false,
+          "score": 0.8242147564888
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-multicolumn:1-30",
+          "document_id": "postgresql-17-indexes-multicolumn",
+          "source_type": "documentation",
+          "path": "docs/indexes/multicolumn-indexes.md",
+          "start_line": 1,
+          "end_line": 30,
+          "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+          "strategy": "structural",
+          "token_count": 301,
+          "oversized_line": false,
+          "score": 0.8220386505126953
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:70-85",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 70,
+          "end_line": 85,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPE-SPGIST",
+          "strategy": "structural",
+          "token_count": 348,
+          "oversized_line": false,
+          "score": 0.8205792307853699
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:90-93",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 90,
+          "end_line": 93,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 388,
+          "oversized_line": false,
+          "score": 0.8175240755081177
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-types:1-10",
+        "structural:postgresql-17-indexes-types:88-105",
+        "structural:postgresql-17-indexes-multicolumn:1-30",
+        "structural:postgresql-17-indexes-types:70-85",
+        "structural:postgresql-17-indexes-partial:90-93"
+      ],
+      "context_tokens_e5": 1769,
+      "raw_output": "\n\n{\n  \"answer\": \"В PostgreSQL 17 несколько ключевых столбцов поддерживают типы индексов B-tree, GiST, GIN и BRIN.\",\n  \"source_ids\": [\n    \"structural:postgresql-17-indexes-multicolumn:1-30\"\n  ],\n  \"status\": \"answered\"\n}",
+      "answer": {
+        "answer": "В PostgreSQL 17 несколько ключевых столбцов поддерживают типы индексов B-tree, GiST, GIN и BRIN.",
+        "source_ids": [
+          "structural:postgresql-17-indexes-multicolumn:1-30"
+        ],
+        "status": "answered"
+      },
+      "validation": "ok",
+      "sources": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-multicolumn:1-30",
+          "path": "docs/indexes/multicolumn-indexes.md",
+          "start_line": 1,
+          "end_line": 30,
+          "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN"
+        }
+      ],
+      "retrieval_seconds": 0.011194708989933133,
+      "generation_seconds": 1.9853952910052612,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 2035,
+        "output_tokens": 214,
+        "total_tokens": 2249,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 1.999892459018156
+    },
+    {
+      "id": "d2",
+      "question": "Сколько правил сортировки (collation) поддерживает один столбец индекса?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-collations:1-34",
+          "document_id": "postgresql-17-indexes-collations",
+          "source_type": "documentation",
+          "path": "docs/indexes/indexes-and-collations.md",
+          "start_line": 1,
+          "end_line": 34,
+          "url": "https://www.postgresql.org/docs/17/indexes-collations.html#INDEXES-COLLATIONS",
+          "strategy": "structural",
+          "token_count": 274,
+          "oversized_line": false,
+          "score": 0.8150401711463928
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-multicolumn:41-41",
+          "document_id": "postgresql-17-indexes-multicolumn",
+          "source_type": "documentation",
+          "path": "docs/indexes/multicolumn-indexes.md",
+          "start_line": 41,
+          "end_line": 41,
+          "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+          "strategy": "structural",
+          "token_count": 170,
+          "oversized_line": false,
+          "score": 0.8100317716598511
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:1-10",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 1,
+          "end_line": 10,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 304,
+          "oversized_line": false,
+          "score": 0.798798680305481
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:31-44",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 31,
+          "end_line": 44,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-HASH",
+          "strategy": "structural",
+          "token_count": 128,
+          "oversized_line": false,
+          "score": 0.7986104488372803
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-multicolumn:1-30",
+          "document_id": "postgresql-17-indexes-multicolumn",
+          "source_type": "documentation",
+          "path": "docs/indexes/multicolumn-indexes.md",
+          "start_line": 1,
+          "end_line": 30,
+          "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+          "strategy": "structural",
+          "token_count": 301,
+          "oversized_line": false,
+          "score": 0.7960835695266724
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-collations:1-34",
+        "structural:postgresql-17-indexes-multicolumn:41-41",
+        "structural:postgresql-17-indexes-partial:1-10",
+        "structural:postgresql-17-indexes-types:31-44",
+        "structural:postgresql-17-indexes-multicolumn:1-30"
+      ],
+      "context_tokens_e5": 1302,
+      "raw_output": "\n\n{\n  \"answer\": \"Один столбец индекса поддерживает только одно правило сортировки (collation). Если нужны несколько collation, могут потребоваться несколько индексов.\",\n  \"source_ids\": [\n    \"structural:postgresql-17-indexes-collations:1-34\"\n  ],\n  \"status\": \"answered\"\n}",
+      "answer": {
+        "answer": "Один столбец индекса поддерживает только одно правило сортировки (collation). Если нужны несколько collation, могут потребоваться несколько индексов.",
+        "source_ids": [
+          "structural:postgresql-17-indexes-collations:1-34"
+        ],
+        "status": "answered"
+      },
+      "validation": "ok",
+      "sources": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-collations:1-34",
+          "path": "docs/indexes/indexes-and-collations.md",
+          "start_line": 1,
+          "end_line": 34,
+          "url": "https://www.postgresql.org/docs/17/indexes-collations.html#INDEXES-COLLATIONS"
+        }
+      ],
+      "retrieval_seconds": 0.016900416929274797,
+      "generation_seconds": 1.743103291024454,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 1642,
+        "output_tokens": 180,
+        "total_tokens": 1822,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 1.7630005419487134
+    },
+    {
+      "id": "d3",
+      "question": "Что показывает loops у узла плана в EXPLAIN ANALYZE?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:352-357",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 352,
+          "end_line": 357,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+          "strategy": "structural",
+          "token_count": 130,
+          "oversized_line": false,
+          "score": 0.8634162545204163
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:377-387",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 377,
+          "end_line": 387,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+          "strategy": "structural",
+          "token_count": 353,
+          "oversized_line": false,
+          "score": 0.8556432723999023
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:292-315",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 292,
+          "end_line": 315,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+          "strategy": "structural",
+          "token_count": 393,
+          "oversized_line": false,
+          "score": 0.8532229661941528
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:15-30",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 15,
+          "end_line": 30,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+          "strategy": "structural",
+          "token_count": 392,
+          "oversized_line": false,
+          "score": 0.852867066860199
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:358-376",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 358,
+          "end_line": 376,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+          "strategy": "structural",
+          "token_count": 320,
+          "oversized_line": false,
+          "score": 0.8506620526313782
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-using-explain:352-357",
+        "structural:postgresql-17-using-explain:377-387",
+        "structural:postgresql-17-using-explain:292-315",
+        "structural:postgresql-17-using-explain:15-30",
+        "structural:postgresql-17-using-explain:358-376"
+      ],
+      "context_tokens_e5": 1714,
+      "raw_output": "\n\n{\n  \"answer\": \"Поле loops у узла плана в EXPLAIN ANALYZE показывает общее количество выполнений этого узла. Если узел выполнялся несколько раз, значения actual time и rows отображаются как средние за одно выполнение; чтобы получить общее время, затраченное на узел, нужно умножить показанное время на loops.\",\n  \"source_ids\": [\n    \"structural:postgresql-17-using-explain:377-387\"\n  ],\n  \"status\": \"answered\"\n}",
+      "answer": {
+        "answer": "Поле loops у узла плана в EXPLAIN ANALYZE показывает общее количество выполнений этого узла. Если узел выполнялся несколько раз, значения actual time и rows отображаются как средние за одно выполнение; чтобы получить общее время, затраченное на узел, нужно умножить показанное время на loops.",
+        "source_ids": [
+          "structural:postgresql-17-using-explain:377-387"
+        ],
+        "status": "answered"
+      },
+      "validation": "ok",
+      "sources": [
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:377-387",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 377,
+          "end_line": 387,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE"
+        }
+      ],
+      "retrieval_seconds": 0.020928916987031698,
+      "generation_seconds": 3.2989572500810027,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 2089,
+        "output_tokens": 373,
+        "total_tokens": 2462,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 3.326238374924287
+    },
+    {
+      "id": "p1",
+      "question": "У меня есть B-tree по (a, b, c). Какие условия определяют, какую часть индекса придётся прочитать?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:11-26",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 11,
+          "end_line": 26,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE",
+          "strategy": "structural",
+          "token_count": 200,
+          "oversized_line": false,
+          "score": 0.852845311164856
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-multicolumn:31-32",
+          "document_id": "postgresql-17-indexes-multicolumn",
+          "source_type": "documentation",
+          "path": "docs/indexes/multicolumn-indexes.md",
+          "start_line": 31,
+          "end_line": 32,
+          "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+          "strategy": "structural",
+          "token_count": 333,
+          "oversized_line": false,
+          "score": 0.8512030839920044
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:1-10",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 1,
+          "end_line": 10,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 304,
+          "oversized_line": false,
+          "score": 0.836543083190918
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:27-30",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 27,
+          "end_line": 30,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE",
+          "strategy": "structural",
+          "token_count": 258,
+          "oversized_line": false,
+          "score": 0.8362342119216919
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-ordering:11-21",
+          "document_id": "postgresql-17-indexes-ordering",
+          "source_type": "documentation",
+          "path": "docs/indexes/indexes-and-order-by.md",
+          "start_line": 11,
+          "end_line": 21,
+          "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING",
+          "strategy": "structural",
+          "token_count": 309,
+          "oversized_line": false,
+          "score": 0.8357222080230713
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-types:11-26",
+        "structural:postgresql-17-indexes-multicolumn:31-32",
+        "structural:postgresql-17-indexes-partial:1-10",
+        "structural:postgresql-17-indexes-types:27-30",
+        "structural:postgresql-17-indexes-ordering:11-21"
+      ],
+      "context_tokens_e5": 1526,
+      "raw_output": "\n\n{\n  \"answer\": \"Для B-tree индекса по (a, b, c) часть индекса, которую придётся прочитать, определяется равенствами по ведущим (левосторонним) столбцам и любым неравенством по первому столбцу, для которого нет условия равенства. Условия по столбцам правее этих не уменьшают просматриваемую часть индекса, а лишь проверяются внутри индекса и могут сократить обращения к таблице. Например, для условия WHERE a = 5 AND b >= 42 AND c < 77 индекс будет просматриваться от первой записи с a = 5 и b = 42 до последней записи с a = 5; записи с c >= 77 будут пропущены, но всё равно пройдены при сканировании. Если ограничения есть только на b и/или c, но нет ограничения на a, то в принципе может потребоваться сканирование всего индекса.\",\n  \"source_ids\": [\n    \"structural:postgresql-17-indexes-multicolumn:31-32\"\n  ],\n  \"status\": \"answered\"\n}",
+      "answer": {
+        "answer": "Для B-tree индекса по (a, b, c) часть индекса, которую придётся прочитать, определяется равенствами по ведущим (левосторонним) столбцам и любым неравенством по первому столбцу, для которого нет условия равенства. Условия по столбцам правее этих не уменьшают просматриваемую часть индекса, а лишь проверяются внутри индекса и могут сократить обращения к таблице. Например, для условия WHERE a = 5 AND b >= 42 AND c < 77 индекс будет просматриваться от первой записи с a = 5 и b = 42 до последней записи с a = 5; записи с c >= 77 будут пропущены, но всё равно пройдены при сканировании. Если ограничения есть только на b и/или c, но нет ограничения на a, то в принципе может потребоваться сканирование всего индекса.",
+        "source_ids": [
+          "structural:postgresql-17-indexes-multicolumn:31-32"
+        ],
+        "status": "answered"
+      },
+      "validation": "ok",
+      "sources": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-multicolumn:31-32",
+          "path": "docs/indexes/multicolumn-indexes.md",
+          "start_line": 31,
+          "end_line": 32,
+          "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN"
+        }
+      ],
+      "retrieval_seconds": 0.0216821669600904,
+      "generation_seconds": 4.630825207917951,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 1791,
+        "output_tokens": 496,
+        "total_tokens": 2287,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 4.658533166977577
+    },
+    {
+      "id": "p2",
+      "question": "Почему подготовленный запрос с условием x < $1 не может в общем случае воспользоваться частичным индексом с предикатом x < 2?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:90-93",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 90,
+          "end_line": 93,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 388,
+          "oversized_line": false,
+          "score": 0.8832902908325195
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:80-89",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 80,
+          "end_line": 89,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 374,
+          "oversized_line": false,
+          "score": 0.8662894368171692
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:1-10",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 1,
+          "end_line": 10,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 304,
+          "oversized_line": false,
+          "score": 0.8638308644294739
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:122-143",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 122,
+          "end_line": 143,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL-EX4",
+          "strategy": "structural",
+          "token_count": 362,
+          "oversized_line": false,
+          "score": 0.8573395013809204
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:116-121",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 116,
+          "end_line": 121,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 286,
+          "oversized_line": false,
+          "score": 0.8554956912994385
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-partial:90-93",
+        "structural:postgresql-17-indexes-index-only-scans:80-89",
+        "structural:postgresql-17-indexes-partial:1-10",
+        "structural:postgresql-17-indexes-partial:122-143",
+        "structural:postgresql-17-indexes-partial:116-121"
+      ],
+      "context_tokens_e5": 1845,
+      "raw_output": "\n\n{\n  \"answer\": \"Частичный индекс может использоваться только если на этапе планирования запроса система может установить, что условие WHERE запроса математически влечёт предикат индекса. PostgreSQL распознаёт лишь простые следствия, например «x < 1» влечёт «x < 2», но параметризованные условия не работают: в подготовленном запросе «x < $1» значение параметра неизвестно на этапе планирования, и это условие не влечёт «x < 2» для всех возможных значений параметра. Поэтому в общем случае такой запрос не может воспользоваться частичным индексом с предикатом «x < 2».\",\n  \"source_ids\": [\n    \"structural:postgresql-17-indexes-partial:90-93\"\n  ],\n  \"status\": \"answered\"\n}",
+      "answer": {
+        "answer": "Частичный индекс может использоваться только если на этапе планирования запроса система может установить, что условие WHERE запроса математически влечёт предикат индекса. PostgreSQL распознаёт лишь простые следствия, например «x < 1» влечёт «x < 2», но параметризованные условия не работают: в подготовленном запросе «x < $1» значение параметра неизвестно на этапе планирования, и это условие не влечёт «x < 2» для всех возможных значений параметра. Поэтому в общем случае такой запрос не может воспользоваться частичным индексом с предикатом «x < 2».",
+        "source_ids": [
+          "structural:postgresql-17-indexes-partial:90-93"
+        ],
+        "status": "answered"
+      },
+      "validation": "ok",
+      "sources": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:90-93",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 90,
+          "end_line": 93,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL"
+        }
+      ],
+      "retrieval_seconds": 0.021991749992594123,
+      "generation_seconds": 4.220733333961107,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 2059,
+        "output_tokens": 438,
+        "total_tokens": 2497,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 4.248546082992107
+    },
+    {
+      "id": "p3",
+      "question": "Почему индекс по вычисляемому выражению может замедлить запись, но не заставляет заново считать это выражение при индексном поиске?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-expressional:35-37",
+          "document_id": "postgresql-17-indexes-expressional",
+          "source_type": "documentation",
+          "path": "docs/indexes/indexes-on-expressions.md",
+          "start_line": 35,
+          "end_line": 37,
+          "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL",
+          "strategy": "structural",
+          "token_count": 231,
+          "oversized_line": false,
+          "score": 0.8568629026412964
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:1-10",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 1,
+          "end_line": 10,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 304,
+          "oversized_line": false,
+          "score": 0.8537297248840332
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:90-93",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 90,
+          "end_line": 93,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 388,
+          "oversized_line": false,
+          "score": 0.8524288535118103
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:70-79",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 70,
+          "end_line": 79,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 361,
+          "oversized_line": false,
+          "score": 0.8424495458602905
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:1-14",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 1,
+          "end_line": 14,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 329,
+          "oversized_line": false,
+          "score": 0.841886043548584
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-expressional:35-37",
+        "structural:postgresql-17-indexes-partial:1-10",
+        "structural:postgresql-17-indexes-partial:90-93",
+        "structural:postgresql-17-indexes-index-only-scans:70-79",
+        "structural:postgresql-17-indexes-index-only-scans:1-14"
+      ],
+      "context_tokens_e5": 1749,
+      "raw_output": "\n\n{\n  \"answer\": \"Индекс по вычисляемому выражению замедляет запись, потому что при вставке строки и при обновлении, не являющемся HOT, PostgreSQL должен вычислить выражение для каждой затронутой строки, чтобы поддерживать индекс. При индексном поиске выражение заново не вычисляется, поскольку его результат уже сохранён в самом индексе; система фактически ищет по уже вычисленному значению, как по обычному индексному столбцу.\",\n  \"source_ids\": [\n    \"structural:postgresql-17-indexes-expressional:35-37\"\n  ],\n  \"status\": \"answered\"\n}",
+      "answer": {
+        "answer": "Индекс по вычисляемому выражению замедляет запись, потому что при вставке строки и при обновлении, не являющемся HOT, PostgreSQL должен вычислить выражение для каждой затронутой строки, чтобы поддерживать индекс. При индексном поиске выражение заново не вычисляется, поскольку его результат уже сохранён в самом индексе; система фактически ищет по уже вычисленному значению, как по обычному индексному столбцу.",
+        "source_ids": [
+          "structural:postgresql-17-indexes-expressional:35-37"
+        ],
+        "status": "answered"
+      },
+      "validation": "ok",
+      "sources": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-expressional:35-37",
+          "path": "docs/indexes/indexes-on-expressions.md",
+          "start_line": 35,
+          "end_line": 37,
+          "url": "https://www.postgresql.org/docs/17/indexes-expressional.html#INDEXES-EXPRESSIONAL"
+        }
+      ],
+      "retrieval_seconds": 0.025589208933524787,
+      "generation_seconds": 3.6609971669968218,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 1963,
+        "output_tokens": 389,
+        "total_tokens": 2352,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 3.692595792002976
+    },
+    {
+      "id": "m1",
+      "question": "Если у запроса два условия WHERE по отдельно индексированным столбцам, как PostgreSQL может использовать оба индекса и как увидеть это в плане?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:90-93",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 90,
+          "end_line": 93,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 388,
+          "oversized_line": false,
+          "score": 0.8838626146316528
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-bitmap-scans:1-12",
+          "document_id": "postgresql-17-indexes-bitmap-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/combining-multiple-indexes.md",
+          "start_line": 1,
+          "end_line": 12,
+          "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html#INDEXES-BITMAP-SCANS",
+          "strategy": "structural",
+          "token_count": 344,
+          "oversized_line": false,
+          "score": 0.878240704536438
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:11-26",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 11,
+          "end_line": 26,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE",
+          "strategy": "structural",
+          "token_count": 200,
+          "oversized_line": false,
+          "score": 0.8703619241714478
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:1-14",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 1,
+          "end_line": 14,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 329,
+          "oversized_line": false,
+          "score": 0.8702438473701477
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:80-89",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 80,
+          "end_line": 89,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 374,
+          "oversized_line": false,
+          "score": 0.8621606826782227
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-partial:90-93",
+        "structural:postgresql-17-indexes-bitmap-scans:1-12",
+        "structural:postgresql-17-indexes-types:11-26",
+        "structural:postgresql-17-indexes-index-only-scans:1-14",
+        "structural:postgresql-17-indexes-index-only-scans:80-89"
+      ],
+      "context_tokens_e5": 1774,
+      "raw_output": "",
+      "answer": null,
+      "validation": "parse_error",
+      "sources": [],
+      "retrieval_seconds": 0.02436954202130437,
+      "generation_seconds": 10.819574457942508,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 2041,
+        "output_tokens": 1024,
+        "total_tokens": 3065,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": {
+        "kind": "parse_error",
+        "message": "Ожидался полный JSON, соответствующий схеме Answer"
+      },
+      "total_seconds": 10.850303042097948
+    },
+    {
+      "id": "m2",
+      "question": "Можно ли обеспечить уникальность имени без учёта регистра через индекс и запрещает ли такой уникальный индекс несколько NULL по умолчанию?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:56-69",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 56,
+          "end_line": 69,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 356,
+          "oversized_line": false,
+          "score": 0.8290991187095642
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-unique:1-18",
+          "document_id": "postgresql-17-indexes-unique",
+          "source_type": "documentation",
+          "path": "docs/indexes/unique-indexes.md",
+          "start_line": 1,
+          "end_line": 18,
+          "url": "https://www.postgresql.org/docs/17/indexes-unique.html#INDEXES-UNIQUE",
+          "strategy": "structural",
+          "token_count": 290,
+          "oversized_line": false,
+          "score": 0.8281727433204651
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-unique:19-21",
+          "document_id": "postgresql-17-indexes-unique",
+          "source_type": "documentation",
+          "path": "docs/indexes/unique-indexes.md",
+          "start_line": 19,
+          "end_line": 21,
+          "url": "https://www.postgresql.org/docs/17/indexes-unique.html#INDEXES-UNIQUE",
+          "strategy": "structural",
+          "token_count": 34,
+          "oversized_line": false,
+          "score": 0.8252483606338501
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:316-335",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 316,
+          "end_line": 335,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+          "strategy": "structural",
+          "token_count": 287,
+          "oversized_line": false,
+          "score": 0.8230727910995483
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:70-79",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 70,
+          "end_line": 79,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 361,
+          "oversized_line": false,
+          "score": 0.8195474743843079
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-index-only-scans:56-69",
+        "structural:postgresql-17-indexes-unique:1-18",
+        "structural:postgresql-17-indexes-unique:19-21",
+        "structural:postgresql-17-using-explain:316-335",
+        "structural:postgresql-17-indexes-index-only-scans:70-79"
+      ],
+      "context_tokens_e5": 1465,
+      "raw_output": "\n\n{\n  \"answer\": \"В предоставленных фрагментах подтверждено, что уникальный индекс может обеспечивать уникальность значения колонки или набора колонок. По умолчанию несколько NULL в уникальной колонке разрешены, потому что NULL не считаются равными; чтобы запретить несколько NULL, нужно использовать опцию NULLS NOT DISTINCT. Однако в контексте нет прямого подтверждения, что именно уникальность имени без учёта регистра обеспечивается через индекс (например, через выражение lower() или collation), поэтому эту часть вопроса подтвердить нельзя.\",\n  \"source_ids\": [\n    \"structural:postgresql-17-indexes-unique:1-18\"\n  ],\n  \"status\": \"partial\"\n}",
+      "answer": {
+        "answer": "В предоставленных фрагментах подтверждено, что уникальный индекс может обеспечивать уникальность значения колонки или набора колонок. По умолчанию несколько NULL в уникальной колонке разрешены, потому что NULL не считаются равными; чтобы запретить несколько NULL, нужно использовать опцию NULLS NOT DISTINCT. Однако в контексте нет прямого подтверждения, что именно уникальность имени без учёта регистра обеспечивается через индекс (например, через выражение lower() или collation), поэтому эту часть вопроса подтвердить нельзя.",
+        "source_ids": [
+          "structural:postgresql-17-indexes-unique:1-18"
+        ],
+        "status": "partial"
+      },
+      "validation": "ok",
+      "sources": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-unique:1-18",
+          "path": "docs/indexes/unique-indexes.md",
+          "start_line": 1,
+          "end_line": 18,
+          "url": "https://www.postgresql.org/docs/17/indexes-unique.html#INDEXES-UNIQUE"
+        }
+      ],
+      "retrieval_seconds": 0.024156416999176145,
+      "generation_seconds": 7.967431375058368,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 1702,
+        "output_tokens": 819,
+        "total_tokens": 2521,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 7.997494583949447
+    },
+    {
+      "id": "m3",
+      "question": "Что сделать со статистикой перед проверкой полезности индекса и какие величины сравнить в EXPLAIN ANALYZE, чтобы заметить промах планировщика?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:352-357",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 352,
+          "end_line": 357,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+          "strategy": "structural",
+          "token_count": 130,
+          "oversized_line": false,
+          "score": 0.8494395017623901
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:1-14",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 1,
+          "end_line": 14,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN",
+          "strategy": "structural",
+          "token_count": 362,
+          "oversized_line": false,
+          "score": 0.8476426601409912
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:535-542",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 535,
+          "end_line": 542,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-CAVEATS",
+          "strategy": "structural",
+          "token_count": 370,
+          "oversized_line": false,
+          "score": 0.8475731611251831
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-examine:16-18",
+          "document_id": "postgresql-17-indexes-examine",
+          "source_type": "documentation",
+          "path": "docs/indexes/examining-index-usage.md",
+          "start_line": 16,
+          "end_line": 18,
+          "url": "https://www.postgresql.org/docs/17/indexes-examine.html#INDEXES-EXAMINE",
+          "strategy": "structural",
+          "token_count": 349,
+          "oversized_line": false,
+          "score": 0.8400512933731079
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:427-454",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 427,
+          "end_line": 454,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+          "strategy": "structural",
+          "token_count": 353,
+          "oversized_line": false,
+          "score": 0.8375805616378784
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-using-explain:352-357",
+        "structural:postgresql-17-using-explain:1-14",
+        "structural:postgresql-17-using-explain:535-542",
+        "structural:postgresql-17-indexes-examine:16-18",
+        "structural:postgresql-17-using-explain:427-454"
+      ],
+      "context_tokens_e5": 1687,
+      "raw_output": "",
+      "answer": null,
+      "validation": "parse_error",
+      "sources": [],
+      "retrieval_seconds": 0.023286417010240257,
+      "generation_seconds": 9.782296666060574,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 2010,
+        "output_tokens": 1024,
+        "total_tokens": 3034,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": {
+        "kind": "parse_error",
+        "message": "Ожидался полный JSON, соответствующий схеме Answer"
+      },
+      "total_seconds": 9.811685167020187
+    },
+    {
+      "id": "n1",
+      "question": "Какую p95-задержку даст наш запрос по таблице заказов при 200 одновременных клиентах после добавления индекса?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-partial:1-10",
+          "document_id": "postgresql-17-indexes-partial",
+          "source_type": "documentation",
+          "path": "docs/indexes/partial-indexes.md",
+          "start_line": 1,
+          "end_line": 10,
+          "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL",
+          "strategy": "structural",
+          "token_count": 304,
+          "oversized_line": false,
+          "score": 0.8004640340805054
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-multicolumn:1-30",
+          "document_id": "postgresql-17-indexes-multicolumn",
+          "source_type": "documentation",
+          "path": "docs/indexes/multicolumn-indexes.md",
+          "start_line": 1,
+          "end_line": 30,
+          "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN",
+          "strategy": "structural",
+          "token_count": 301,
+          "oversized_line": false,
+          "score": 0.7999356985092163
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:88-105",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 88,
+          "end_line": 105,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-GIN",
+          "strategy": "structural",
+          "token_count": 385,
+          "oversized_line": false,
+          "score": 0.7997926473617554
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:269-291",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 269,
+          "end_line": 291,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+          "strategy": "structural",
+          "token_count": 364,
+          "oversized_line": false,
+          "score": 0.799667239189148
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:1-14",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 1,
+          "end_line": 14,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 329,
+          "oversized_line": false,
+          "score": 0.7990270853042603
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-partial:1-10",
+        "structural:postgresql-17-indexes-multicolumn:1-30",
+        "structural:postgresql-17-indexes-types:88-105",
+        "structural:postgresql-17-using-explain:269-291",
+        "structural:postgresql-17-indexes-index-only-scans:1-14"
+      ],
+      "context_tokens_e5": 1814,
+      "raw_output": "\n\n{\n  \"answer\": \"Недостаточно контекста: в предоставленных фрагментах нет данных о конкретном запросе, таблице заказов, нагрузке в 200 одновременных клиентов, характеристиках системы или измеренной p95-задержке после добавления индекса.\",\n  \"source_ids\": [],\n  \"status\": \"insufficient_context\"\n}",
+      "answer": {
+        "answer": "Недостаточно контекста: в предоставленных фрагментах нет данных о конкретном запросе, таблице заказов, нагрузке в 200 одновременных клиентов, характеристиках системы или измеренной p95-задержке после добавления индекса.",
+        "source_ids": [],
+        "status": "insufficient_context"
+      },
+      "validation": "ok",
+      "sources": [],
+      "retrieval_seconds": 0.023491624975576997,
+      "generation_seconds": 2.632589124958031,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 2202,
+        "output_tokens": 211,
+        "total_tokens": 2413,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 2.660394625039771
+    },
+    {
+      "id": "n2",
+      "question": "Сколько гигабайт займёт новый GIN-индекс по JSONB в моей таблице из 20 миллионов событий?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:388-406",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 388,
+          "end_line": 406,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+          "strategy": "structural",
+          "token_count": 386,
+          "oversized_line": false,
+          "score": 0.8073455095291138
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:88-105",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 88,
+          "end_line": 105,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-GIN",
+          "strategy": "structural",
+          "token_count": 385,
+          "oversized_line": false,
+          "score": 0.7990686893463135
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:269-291",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 269,
+          "end_line": 291,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS",
+          "strategy": "structural",
+          "token_count": 364,
+          "oversized_line": false,
+          "score": 0.7978772521018982
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:459-483",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 459,
+          "end_line": 483,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+          "strategy": "structural",
+          "token_count": 379,
+          "oversized_line": false,
+          "score": 0.7967525124549866
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:70-85",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 70,
+          "end_line": 85,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPE-SPGIST",
+          "strategy": "structural",
+          "token_count": 348,
+          "oversized_line": false,
+          "score": 0.792546272277832
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-using-explain:388-406",
+        "structural:postgresql-17-indexes-types:88-105",
+        "structural:postgresql-17-using-explain:269-291",
+        "structural:postgresql-17-using-explain:459-483",
+        "structural:postgresql-17-indexes-types:70-85"
+      ],
+      "context_tokens_e5": 1991,
+      "raw_output": "\n\n{\"answer\":\"Недостаточно данных для расчёта: в контексте нет информации о размере и структуре JSONB-значений, количестве и длине ключей, дублировании значений, параметрах индекса и фактическом размере таблицы. Из 20 миллионов событий размер GIN-индекса определить нельзя.\",\"source_ids\":[],\"status\":\"insufficient_context\"}",
+      "answer": {
+        "answer": "Недостаточно данных для расчёта: в контексте нет информации о размере и структуре JSONB-значений, количестве и длине ключей, дублировании значений, параметрах индекса и фактическом размере таблицы. Из 20 миллионов событий размер GIN-индекса определить нельзя.",
+        "source_ids": [],
+        "status": "insufficient_context"
+      },
+      "validation": "ok",
+      "sources": [],
+      "retrieval_seconds": 0.020632874919101596,
+      "generation_seconds": 5.498978584073484,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 2619,
+        "output_tokens": 486,
+        "total_tokens": 3105,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 5.525144249899313
+    },
+    {
+      "id": "n3",
+      "question": "В какой минорной версии PostgreSQL 17 впервые исправили конкретный баг с падением нашего запроса на GiST-индексе?",
+      "retrieved": [
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:1-10",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 1,
+          "end_line": 10,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES",
+          "strategy": "structural",
+          "token_count": 220,
+          "oversized_line": false,
+          "score": 0.8317204117774963
+        },
+        {
+          "chunk_id": "structural:postgresql-17-using-explain:455-458",
+          "document_id": "postgresql-17-using-explain",
+          "source_type": "documentation",
+          "path": "docs/query-plans/using-explain.md",
+          "start_line": 455,
+          "end_line": 458,
+          "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-ANALYZE",
+          "strategy": "structural",
+          "token_count": 116,
+          "oversized_line": false,
+          "score": 0.8239279985427856
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:70-85",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 70,
+          "end_line": 85,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPE-SPGIST",
+          "strategy": "structural",
+          "token_count": 348,
+          "oversized_line": false,
+          "score": 0.8234192728996277
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-types:45-62",
+          "document_id": "postgresql-17-indexes-types",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-types.md",
+          "start_line": 45,
+          "end_line": 62,
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPE-GIST",
+          "strategy": "structural",
+          "token_count": 387,
+          "oversized_line": false,
+          "score": 0.8224571347236633
+        },
+        {
+          "chunk_id": "structural:postgresql-17-indexes-index-only-scans:56-69",
+          "document_id": "postgresql-17-indexes-index-only-scans",
+          "source_type": "documentation",
+          "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+          "start_line": 56,
+          "end_line": 69,
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS",
+          "strategy": "structural",
+          "token_count": 356,
+          "oversized_line": false,
+          "score": 0.8198455572128296
+        }
+      ],
+      "context_ids": [
+        "structural:postgresql-17-indexes-types:1-10",
+        "structural:postgresql-17-using-explain:455-458",
+        "structural:postgresql-17-indexes-types:70-85",
+        "structural:postgresql-17-indexes-types:45-62",
+        "structural:postgresql-17-indexes-index-only-scans:56-69"
+      ],
+      "context_tokens_e5": 1558,
+      "raw_output": "\n\n{\n  \"answer\": \"В предоставленном контексте нет сведений о конкретной минорной версии PostgreSQL 17, в которой был исправлен баг с падением запроса на GiST-индексе. Переданные фрагменты описывают только общие сведения о типах индексов и GiST, но не содержат release notes или информации об исправлениях багов.\",\n  \"source_ids\": [],\n  \"status\": \"insufficient_context\"\n}",
+      "answer": {
+        "answer": "В предоставленном контексте нет сведений о конкретной минорной версии PostgreSQL 17, в которой был исправлен баг с падением запроса на GiST-индексе. Переданные фрагменты описывают только общие сведения о типах индексов и GiST, но не содержат release notes или информации об исправлениях багов.",
+        "source_ids": [],
+        "status": "insufficient_context"
+      },
+      "validation": "ok",
+      "sources": [],
+      "retrieval_seconds": 0.011583832907490432,
+      "generation_seconds": 2.8263646659906954,
+      "llm_calls": 1,
+      "usage": {
+        "input_tokens": 1851,
+        "output_tokens": 265,
+        "total_tokens": 2116,
+        "input_token_details": {},
+        "output_token_details": {}
+      },
+      "error": null,
+      "total_seconds": 2.8411889999406412
+    }
+  ]
+}

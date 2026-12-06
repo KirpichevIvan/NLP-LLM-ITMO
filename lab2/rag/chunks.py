@@ -10,7 +10,7 @@ from urllib.parse import urlparse
 
 from tokenizers import Tokenizer
 
-from prepare_corpus import DATA, FENCED_BLOCK
+from .corpus import DATA, FENCED_BLOCK
 
 
 CORPUS = DATA / "corpus"

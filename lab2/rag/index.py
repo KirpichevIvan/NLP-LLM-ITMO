@@ -9,12 +9,12 @@ import re
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from chunk_corpus import MODEL, OUTPUT, REVISION, STRATEGIES, verify_lookup
-from prepare_corpus import DATA
+from .chunks import MODEL, OUTPUT, REVISION, STRATEGIES, verify_lookup
+from .corpus import DATA, ROOT
 
 
 INDEXES = DATA / "indexes"
-RETRIEVAL = DATA / "retrieval"
+RETRIEVAL = ROOT / "evaluation" / "chunking"
 QUESTIONS = RETRIEVAL / "probe_questions.json"
 RESULTS = RETRIEVAL / "probe_results.json"
 REVIEW = RETRIEVAL / "probe_review.json"
