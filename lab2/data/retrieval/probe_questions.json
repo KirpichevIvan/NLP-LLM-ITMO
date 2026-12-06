@@ -1,0 +1,30 @@
+[
+  {
+    "id": "direct",
+    "type": "прямой",
+    "question": "Какой тип индекса PostgreSQL создаёт по умолчанию, если в CREATE INDEX не указать USING?",
+    "facts": [
+      {"id": "default-btree", "text": "CREATE INDEX по умолчанию создаёт B-tree.", "source": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES"}
+    ]
+  },
+  {
+    "id": "paraphrased",
+    "type": "перефразированный",
+    "question": "При каких условиях PostgreSQL может вернуть данные прямо из индексных записей, вообще не заглядывая в строки таблицы?",
+    "facts": [
+      {"id": "supports-index-only", "text": "Тип индекса должен поддерживать index-only scan и хранить или восстанавливать исходное значение.", "source": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"},
+      {"id": "covered-columns", "text": "Запрос обращается только к столбцам, имеющимся в индексе.", "source": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"},
+      {"id": "visibility-map", "text": "Для посещаемой страницы таблицы должен быть установлен бит all-visible, иначе требуется проверка строки в таблице.", "source": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"}
+    ]
+  },
+  {
+    "id": "multi-source",
+    "type": "по нескольким источникам",
+    "question": "Почему B-tree может ускорить ORDER BY с LIMIT и как по выводу EXPLAIN проверить, что отдельной сортировки не было?",
+    "facts": [
+      {"id": "ordered-btree", "text": "Подходящий B-tree отдаёт строки в требуемом порядке без отдельной сортировки.", "source": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"},
+      {"id": "limit-early-stop", "text": "При порядковом сканировании подходящего индекса LIMIT позволяет получить первые n строк без сканирования остатка.", "source": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"},
+      {"id": "explain-sort", "text": "В EXPLAIN можно увидеть сканирование подходящего индекса без отдельного Sort или Incremental Sort для нужного порядка. При явной сортировке в плане появляется узел сортировки.", "source": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS"}
+    ]
+  }
+]

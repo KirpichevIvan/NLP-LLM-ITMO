@@ -1,0 +1,322 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "k": 5,
+  "questions_sha256": "b92d8d358f1f61da07bb9e8f8d18f0a99cdfe25adfb7f8b4764c6baace05a301",
+  "questions": [
+    {
+      "id": "direct",
+      "type": "прямой",
+      "question": "Какой тип индекса PostgreSQL создаёт по умолчанию, если в CREATE INDEX не указать USING?",
+      "facts": [
+        {
+          "id": "default-btree",
+          "text": "CREATE INDEX по умолчанию создаёт B-tree.",
+          "source": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES"
+        }
+      ],
+      "top_5": {
+        "fixed-size": [
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-types:1-24",
+            "score": 0.8847007155418396,
+            "path": "docs/indexes/index-types.md",
+            "start_line": 1,
+            "end_line": 24,
+            "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-partial:93-117",
+            "score": 0.8672310709953308,
+            "path": "docs/indexes/partial-indexes.md",
+            "start_line": 93,
+            "end_line": 117,
+            "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-partial:115-130",
+            "score": 0.8646577596664429,
+            "path": "docs/indexes/partial-indexes.md",
+            "start_line": 115,
+            "end_line": 130,
+            "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-unique:1-21",
+            "score": 0.8639568090438843,
+            "path": "docs/indexes/unique-indexes.md",
+            "start_line": 1,
+            "end_line": 21,
+            "url": "https://www.postgresql.org/docs/17/indexes-unique.html#INDEXES-UNIQUE"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-intro:23-43",
+            "score": 0.861234724521637,
+            "path": "docs/indexes/introduction.md",
+            "start_line": 23,
+            "end_line": 43,
+            "url": "https://www.postgresql.org/docs/17/indexes-intro.html#INDEXES-INTRO"
+          }
+        ],
+        "structural": [
+          {
+            "chunk_id": "structural:postgresql-17-indexes-types:1-10",
+            "score": 0.8885942697525024,
+            "path": "docs/indexes/index-types.md",
+            "start_line": 1,
+            "end_line": 10,
+            "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-unique:1-18",
+            "score": 0.8632419109344482,
+            "path": "docs/indexes/unique-indexes.md",
+            "start_line": 1,
+            "end_line": 18,
+            "url": "https://www.postgresql.org/docs/17/indexes-unique.html#INDEXES-UNIQUE"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-index-only-scans:35-55",
+            "score": 0.8619512915611267,
+            "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+            "start_line": 35,
+            "end_line": 55,
+            "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-types:11-26",
+            "score": 0.8593530654907227,
+            "path": "docs/indexes/index-types.md",
+            "start_line": 11,
+            "end_line": 26,
+            "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-examine:1-10",
+            "score": 0.8590810298919678,
+            "path": "docs/indexes/examining-index-usage.md",
+            "start_line": 1,
+            "end_line": 10,
+            "url": "https://www.postgresql.org/docs/17/indexes-examine.html#INDEXES-EXAMINE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "paraphrased",
+      "type": "перефразированный",
+      "question": "При каких условиях PostgreSQL может вернуть данные прямо из индексных записей, вообще не заглядывая в строки таблицы?",
+      "facts": [
+        {
+          "id": "supports-index-only",
+          "text": "Тип индекса должен поддерживать index-only scan и хранить или восстанавливать исходное значение.",
+          "source": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+        },
+        {
+          "id": "covered-columns",
+          "text": "Запрос обращается только к столбцам, имеющимся в индексе.",
+          "source": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+        },
+        {
+          "id": "visibility-map",
+          "text": "Для посещаемой страницы таблицы должен быть установлен бит all-visible, иначе требуется проверка строки в таблице.",
+          "source": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+        }
+      ],
+      "top_5": {
+        "fixed-size": [
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-index-only-scans:1-14",
+            "score": 0.8658915758132935,
+            "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+            "start_line": 1,
+            "end_line": 14,
+            "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-index-only-scans:34-34",
+            "score": 0.8569307923316956,
+            "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+            "start_line": 34,
+            "end_line": 34,
+            "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-index-only-scans:35-56",
+            "score": 0.8546513915061951,
+            "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+            "start_line": 35,
+            "end_line": 56,
+            "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-partial:89-93",
+            "score": 0.8528826832771301,
+            "path": "docs/indexes/partial-indexes.md",
+            "start_line": 89,
+            "end_line": 93,
+            "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-ordering:1-10",
+            "score": 0.8525415658950806,
+            "path": "docs/indexes/indexes-and-order-by.md",
+            "start_line": 1,
+            "end_line": 10,
+            "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"
+          }
+        ],
+        "structural": [
+          {
+            "chunk_id": "structural:postgresql-17-indexes-index-only-scans:1-14",
+            "score": 0.8658915758132935,
+            "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+            "start_line": 1,
+            "end_line": 14,
+            "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-index-only-scans:34-34",
+            "score": 0.8569307923316956,
+            "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+            "start_line": 34,
+            "end_line": 34,
+            "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-index-only-scans:35-55",
+            "score": 0.8551410436630249,
+            "path": "docs/indexes/index-only-scans-and-covering-indexes.md",
+            "start_line": 35,
+            "end_line": 55,
+            "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html#INDEXES-INDEX-ONLY-SCANS"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-partial:90-93",
+            "score": 0.8528826832771301,
+            "path": "docs/indexes/partial-indexes.md",
+            "start_line": 90,
+            "end_line": 93,
+            "url": "https://www.postgresql.org/docs/17/indexes-partial.html#INDEXES-PARTIAL"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-ordering:1-10",
+            "score": 0.8525415658950806,
+            "path": "docs/indexes/indexes-and-order-by.md",
+            "start_line": 1,
+            "end_line": 10,
+            "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi-source",
+      "type": "по нескольким источникам",
+      "question": "Почему B-tree может ускорить ORDER BY с LIMIT и как по выводу EXPLAIN проверить, что отдельной сортировки не было?",
+      "facts": [
+        {
+          "id": "ordered-btree",
+          "text": "Подходящий B-tree отдаёт строки в требуемом порядке без отдельной сортировки.",
+          "source": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"
+        },
+        {
+          "id": "limit-early-stop",
+          "text": "При порядковом сканировании подходящего индекса LIMIT позволяет получить первые n строк без сканирования остатка.",
+          "source": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"
+        },
+        {
+          "id": "explain-sort",
+          "text": "В EXPLAIN можно увидеть сканирование подходящего индекса без отдельного Sort или Incremental Sort для нужного порядка. При явной сортировке в плане появляется узел сортировки.",
+          "source": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS"
+        }
+      ],
+      "top_5": {
+        "fixed-size": [
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-ordering:1-10",
+            "score": 0.8797558546066284,
+            "path": "docs/indexes/indexes-and-order-by.md",
+            "start_line": 1,
+            "end_line": 10,
+            "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-types:20-38",
+            "score": 0.8621311783790588,
+            "path": "docs/indexes/index-types.md",
+            "start_line": 20,
+            "end_line": 38,
+            "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-multicolumn:30-32",
+            "score": 0.8614023923873901,
+            "path": "docs/indexes/multicolumn-indexes.md",
+            "start_line": 30,
+            "end_line": 32,
+            "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-indexes-ordering:10-21",
+            "score": 0.8596280813217163,
+            "path": "docs/indexes/indexes-and-order-by.md",
+            "start_line": 10,
+            "end_line": 21,
+            "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"
+          },
+          {
+            "chunk_id": "fixed-size:postgresql-17-using-explain:134-159",
+            "score": 0.8548227548599243,
+            "path": "docs/query-plans/using-explain.md",
+            "start_line": 134,
+            "end_line": 159,
+            "url": "https://www.postgresql.org/docs/17/using-explain.html#USING-EXPLAIN-BASICS"
+          }
+        ],
+        "structural": [
+          {
+            "chunk_id": "structural:postgresql-17-indexes-ordering:1-10",
+            "score": 0.8797558546066284,
+            "path": "docs/indexes/indexes-and-order-by.md",
+            "start_line": 1,
+            "end_line": 10,
+            "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-types:11-26",
+            "score": 0.8657746911048889,
+            "path": "docs/indexes/index-types.md",
+            "start_line": 11,
+            "end_line": 26,
+            "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-multicolumn:31-32",
+            "score": 0.8614023923873901,
+            "path": "docs/indexes/multicolumn-indexes.md",
+            "start_line": 31,
+            "end_line": 32,
+            "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html#INDEXES-MULTICOLUMN"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-ordering:11-21",
+            "score": 0.8596280813217163,
+            "path": "docs/indexes/indexes-and-order-by.md",
+            "start_line": 11,
+            "end_line": 21,
+            "url": "https://www.postgresql.org/docs/17/indexes-ordering.html#INDEXES-ORDERING"
+          },
+          {
+            "chunk_id": "structural:postgresql-17-indexes-types:27-30",
+            "score": 0.8578135967254639,
+            "path": "docs/indexes/index-types.md",
+            "start_line": 27,
+            "end_line": 30,
+            "url": "https://www.postgresql.org/docs/17/indexes-types.html#INDEXES-TYPES-BTREE"
+          }
+        ]
+      }
+    }
+  ]
+}

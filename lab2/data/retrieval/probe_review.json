@@ -1,0 +1,48 @@
+{
+  "method": "Ручная проверка текста top-5. Факт засчитывается, если один или несколько фрагментов подтверждают его целиком. Пустой список означает, что полного подтверждения в top-5 нет.",
+  "evidence": {
+    "direct": {
+      "fixed-size": {
+        "default-btree": ["fixed-size:postgresql-17-indexes-types:1-24"]
+      },
+      "structural": {
+        "default-btree": ["structural:postgresql-17-indexes-types:1-10"]
+      }
+    },
+    "paraphrased": {
+      "fixed-size": {
+        "supports-index-only": [],
+        "covered-columns": [],
+        "visibility-map": ["fixed-size:postgresql-17-indexes-index-only-scans:34-34"]
+      },
+      "structural": {
+        "supports-index-only": [],
+        "covered-columns": [],
+        "visibility-map": ["structural:postgresql-17-indexes-index-only-scans:34-34"]
+      }
+    },
+    "multi-source": {
+      "fixed-size": {
+        "ordered-btree": ["fixed-size:postgresql-17-indexes-ordering:1-10"],
+        "limit-early-stop": ["fixed-size:postgresql-17-indexes-ordering:1-10"],
+        "explain-sort": []
+      },
+      "structural": {
+        "ordered-btree": ["structural:postgresql-17-indexes-ordering:1-10"],
+        "limit-early-stop": ["structural:postgresql-17-indexes-ordering:1-10"],
+        "explain-sort": []
+      }
+    }
+  },
+  "notes": {
+    "direct": "Оба первых результата прямо указывают, что CREATE INDEX по умолчанию создаёт B-tree. Подтверждение находится на строке 5.",
+    "paraphrased": "Строка 34 в обоих top-5 описывает проверку visibility map и обращение к heap при сброшенном бите. Требования к типу индекса и доступным столбцам сформулированы на строках 17–18. Ни одно разбиение не вернуло этот диапазон в top-5.",
+    "multi-source": "Строки 7 и 9 в обоих первых результатах подтверждают порядок выдачи B-tree и остановку по LIMIT. У fixed-size на пятом месте есть частичное подтверждение из Using EXPLAIN: в строках 140–144 виден Index Scan с Incremental Sort, то есть пример плана, где сортировка всё ещё есть. Описание распознавания плана без отдельной сортировки и сравнение с явным Sort находятся в строках 108–131 и не попали ни в один top-5. В top-5 structural нет чанка Using EXPLAIN."
+  },
+  "coverage": {
+    "fixed-size": {"direct": [1, 1], "paraphrased": [1, 3], "multi-source": [2, 3], "total": [4, 7]},
+    "structural": {"direct": [1, 1], "paraphrased": [1, 3], "multi-source": [2, 3], "total": [4, 7]}
+  },
+  "selected_strategy": "structural",
+  "rationale": "При одинаковом полном покрытии 4 из 7 фактов structural выбран за сохранность 79 из 80 блоков SQL и планов целиком против 70 из 80 у fixed-size и за границы по разделам. Пример прямого вопроса: оба варианта ставят ответ первым, но structural возвращает строки 1–10 без перехода к подразделу B-tree. Это решение для текущего корпуса, а не вывод о превосходстве векторной выдачи. У fixed-size есть дополнительный пример с Incremental Sort по вопросу из нескольких источников."
+}
