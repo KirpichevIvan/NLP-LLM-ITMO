@@ -705,6 +705,7 @@ dependencies = [
     { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "rank-bm25" },
+    { name = "regex" },
     { name = "sentence-transformers" },
     { name = "tokenizers" },
 ]
@@ -719,6 +720,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "rank-bm25", specifier = ">=0.2.2" },
+    { name = "regex", specifier = ">=2026.12.6" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
     { name = "tokenizers", specifier = ">=0.23.3" },
 ]

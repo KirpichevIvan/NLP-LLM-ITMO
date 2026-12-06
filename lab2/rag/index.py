@@ -114,6 +114,11 @@ def load_vectors(strategy):
     return matrix, chunks
 
 
+@lru_cache(maxsize=1)
+def vector_index():
+    return load_vectors(SELECTED_STRATEGY)
+
+
 def ranked_results(scores, chunks, k, candidates=None):
     if k < 1:
         raise ValueError("k must be positive")

@@ -1,18 +1,12 @@
 """One vector retrieval and one LLM call for a PostgreSQL question."""
 
 import argparse
-from functools import lru_cache
 import json
 from time import perf_counter
 
 from .grounding import build_context, context_tokenizer, failure, generate_answer
-from .index import SELECTED_STRATEGY, TOP_K, load_vectors, vector_search
+from .index import TOP_K, vector_index, vector_search
 from .llm import chat_model
-
-
-@lru_cache(maxsize=1)
-def vector_index():
-    return load_vectors(SELECTED_STRATEGY)
 
 
 def answer_question(question, search, llm, tokenizer):
