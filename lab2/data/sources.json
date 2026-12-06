@@ -1,0 +1,270 @@
+[
+  {
+    "document_id": "postgresql-17-indexes-intro",
+    "title": "11.1. Introduction",
+    "section": "11.1",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-intro.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-intro.html",
+    "markdown_path": "corpus/docs/indexes/introduction.md",
+    "headings": [
+      {
+        "title": "11.1. Introduction",
+        "anchor": "INDEXES-INTRO"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-types",
+    "title": "11.2. Index Types",
+    "section": "11.2",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-types.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-types.html",
+    "markdown_path": "corpus/docs/indexes/index-types.md",
+    "headings": [
+      {
+        "title": "11.2. Index Types",
+        "anchor": "INDEXES-TYPES"
+      },
+      {
+        "title": "11.2.1. B-Tree",
+        "anchor": "INDEXES-TYPES-BTREE"
+      },
+      {
+        "title": "11.2.2. Hash",
+        "anchor": "INDEXES-TYPES-HASH"
+      },
+      {
+        "title": "11.2.3. GiST",
+        "anchor": "INDEXES-TYPE-GIST"
+      },
+      {
+        "title": "11.2.4. SP-GiST",
+        "anchor": "INDEXES-TYPE-SPGIST"
+      },
+      {
+        "title": "11.2.5. GIN",
+        "anchor": "INDEXES-TYPES-GIN"
+      },
+      {
+        "title": "11.2.6. BRIN",
+        "anchor": "INDEXES-TYPES-BRIN"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-multicolumn",
+    "title": "11.3. Multicolumn Indexes",
+    "section": "11.3",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-multicolumn.html",
+    "markdown_path": "corpus/docs/indexes/multicolumn-indexes.md",
+    "headings": [
+      {
+        "title": "11.3. Multicolumn Indexes",
+        "anchor": "INDEXES-MULTICOLUMN"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-ordering",
+    "title": "11.4. Indexes and ORDER BY",
+    "section": "11.4",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-ordering.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-ordering.html",
+    "markdown_path": "corpus/docs/indexes/indexes-and-order-by.md",
+    "headings": [
+      {
+        "title": "11.4. Indexes and ORDER BY",
+        "anchor": "INDEXES-ORDERING"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-bitmap-scans",
+    "title": "11.5. Combining Multiple Indexes",
+    "section": "11.5",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-bitmap-scans.html",
+    "markdown_path": "corpus/docs/indexes/combining-multiple-indexes.md",
+    "headings": [
+      {
+        "title": "11.5. Combining Multiple Indexes",
+        "anchor": "INDEXES-BITMAP-SCANS"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-unique",
+    "title": "11.6. Unique Indexes",
+    "section": "11.6",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-unique.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-unique.html",
+    "markdown_path": "corpus/docs/indexes/unique-indexes.md",
+    "headings": [
+      {
+        "title": "11.6. Unique Indexes",
+        "anchor": "INDEXES-UNIQUE"
+      },
+      {
+        "title": "Note",
+        "anchor": null
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-expressional",
+    "title": "11.7. Indexes on Expressions",
+    "section": "11.7",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-expressional.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-expressional.html",
+    "markdown_path": "corpus/docs/indexes/indexes-on-expressions.md",
+    "headings": [
+      {
+        "title": "11.7. Indexes on Expressions",
+        "anchor": "INDEXES-EXPRESSIONAL"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-partial",
+    "title": "11.8. Partial Indexes",
+    "section": "11.8",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-partial.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-partial.html",
+    "markdown_path": "corpus/docs/indexes/partial-indexes.md",
+    "headings": [
+      {
+        "title": "11.8. Partial Indexes",
+        "anchor": "INDEXES-PARTIAL"
+      },
+      {
+        "title": "Example 11.1. Setting up a Partial Index to Exclude Common Values",
+        "anchor": "INDEXES-PARTIAL-EX1"
+      },
+      {
+        "title": "Example 11.2. Setting up a Partial Index to Exclude Uninteresting Values",
+        "anchor": "INDEXES-PARTIAL-EX2"
+      },
+      {
+        "title": "Example 11.3. Setting up a Partial Unique Index",
+        "anchor": "INDEXES-PARTIAL-EX3"
+      },
+      {
+        "title": "Example 11.4. Do Not Use Partial Indexes as a Substitute for Partitioning",
+        "anchor": "INDEXES-PARTIAL-EX4"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-index-only-scans",
+    "title": "11.9. Index-Only Scans and Covering Indexes",
+    "section": "11.9",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-index-only-scans.html",
+    "markdown_path": "corpus/docs/indexes/index-only-scans-and-covering-indexes.md",
+    "headings": [
+      {
+        "title": "11.9. Index-Only Scans and Covering Indexes",
+        "anchor": "INDEXES-INDEX-ONLY-SCANS"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-opclass",
+    "title": "11.10. Operator Classes and Operator Families",
+    "section": "11.10",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-opclass.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-opclass.html",
+    "markdown_path": "corpus/docs/indexes/operator-classes-and-families.md",
+    "headings": [
+      {
+        "title": "11.10. Operator Classes and Operator Families",
+        "anchor": "INDEXES-OPCLASS"
+      },
+      {
+        "title": "Tip",
+        "anchor": null
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-collations",
+    "title": "11.11. Indexes and Collations",
+    "section": "11.11",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-collations.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-collations.html",
+    "markdown_path": "corpus/docs/indexes/indexes-and-collations.md",
+    "headings": [
+      {
+        "title": "11.11. Indexes and Collations",
+        "anchor": "INDEXES-COLLATIONS"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-indexes-examine",
+    "title": "11.12. Examining Index Usage",
+    "section": "11.12",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/indexes-examine.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/indexes-examine.html",
+    "markdown_path": "corpus/docs/indexes/examining-index-usage.md",
+    "headings": [
+      {
+        "title": "11.12. Examining Index Usage",
+        "anchor": "INDEXES-EXAMINE"
+      }
+    ]
+  },
+  {
+    "document_id": "postgresql-17-using-explain",
+    "title": "14.1. Using EXPLAIN",
+    "section": "14.1",
+    "source_type": "documentation",
+    "url": "https://www.postgresql.org/docs/17/using-explain.html",
+    "download_date": "2026-12-06",
+    "html_path": "raw_html/using-explain.html",
+    "markdown_path": "corpus/docs/query-plans/using-explain.md",
+    "headings": [
+      {
+        "title": "14.1. Using EXPLAIN",
+        "anchor": "USING-EXPLAIN"
+      },
+      {
+        "title": "14.1.1. EXPLAIN Basics",
+        "anchor": "USING-EXPLAIN-BASICS"
+      },
+      {
+        "title": "14.1.2. EXPLAIN ANALYZE",
+        "anchor": "USING-EXPLAIN-ANALYZE"
+      },
+      {
+        "title": "14.1.3. Caveats",
+        "anchor": "USING-EXPLAIN-CAVEATS"
+      }
+    ]
+  }
+]
