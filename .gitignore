@@ -26,3 +26,9 @@ dist/
 # IDE
 .vscode/
 .idea/
+
+# Local model and developer caches
+.cache/huggingface/
+.pytest_cache/
+.codex/tmp/
+.codex/logs/
